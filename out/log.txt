@@ -177,9 +177,7 @@ other readers exit=0
  "count": 130,
  "states": 19,
  "ok": true,
- "issues": [
-  "martinranch: now shows no open leases"
- ]
+ "issues": []
 }
 + echo 'combine exit=0'
 combine exit=0
