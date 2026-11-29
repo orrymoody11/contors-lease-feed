@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-11-28T19:07:08.859Z",
- "finished": "2026-11-28T19:12:17.079Z",
+ "started": "2026-11-29T03:57:03.827Z",
+ "finished": "2026-11-29T04:02:54.484Z",
  "sources": [
   {
    "id": "forecon",
@@ -68,30 +68,15 @@
   {
    "id": "nebraska",
    "name": "Nebraska Board of Educational Lands and Funds",
-   "ok": true,
-   "http": 200,
-   "count": 1,
-   "expected": 1,
-   "problem": null,
-   "skipped": [
-    "Boyd County 16-33-10W",
-    "Boyd County 25-35-11W",
-    "Brown County 36-28-22W",
-    "Dawes County 16-31-49W",
-    "Deuel County 34-13-42W",
-    "Jefferson County 36-01-01E",
-    "Jefferson County 16-01-02E",
-    "Jefferson County 36-01-02E",
-    "Jefferson County 12-01-03E",
-    "Lincoln County 16-12-28W",
-    "Rock County 16,21-32N-17W",
-    "Wheeler County 16-21-12W"
-   ],
-   "attempts": 1,
+   "ok": false,
+   "count": 0,
+   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://belf.nebraska.gov/recleases.html\", waiting until \"domcontentloaded\"\n",
+   "skipped": [],
+   "attempts": 2,
    "seen": null,
-   "pages": 1,
-   "photoCheck": "14 pictures read, 0 stamped",
-   "pageTitle": "Recleases - Board of Educational Lands and Funds"
+   "pages": null,
+   "photoCheck": null,
+   "pageTitle": null
   },
   {
    "id": "growingassets",
@@ -131,17 +116,17 @@
   {
    "id": "bluesky",
    "name": "Blue Sky Real Estate",
-   "ok": true,
+   "ok": false,
    "http": 200,
-   "count": 5,
-   "expected": 5,
-   "problem": null,
+   "count": 0,
+   "expected": null,
+   "problem": "read 0, page shows null",
    "skipped": [],
-   "attempts": 1,
-   "seen": "18999 chars, 43 listings, 43 listing links",
+   "attempts": 2,
+   "seen": "51 chars, 0 listings, 0 listing links",
    "pages": 1,
-   "photoCheck": "120 pictures read, 0 stamped",
-   "pageTitle": "HUNTING PROPERTIES FOR LEASE IN PENNSYLVANIA WILDS – Blue Sky Real Estate"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "redrock",
@@ -161,19 +146,17 @@
   {
    "id": "martinranch",
    "name": "Martin Ranch Management",
-   "ok": true,
+   "ok": false,
    "http": 200,
    "count": 0,
-   "expected": 0,
-   "problem": null,
-   "skipped": [
-    "martinranch:rocksprings-1-351-acre-hunting-lease (picture marked SOLD)"
-   ],
-   "attempts": 1,
-   "seen": "2026 list, 1 rows",
+   "expected": null,
+   "problem": "read 0, page shows null",
+   "skipped": [],
+   "attempts": 2,
+   "seen": "section markers not found",
    "pages": 1,
-   "photoCheck": "1 pictures read, 1 stamped",
-   "pageTitle": "Martin Ranch Hunting Leases"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "ushunts",
