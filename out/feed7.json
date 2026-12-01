@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T00:26:21.185Z",
+ "updated": "2026-12-01T12:15:11.421Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -209,25 +209,6 @@
    "lat": 32.89459,
    "lng": -94.0421,
    "note": null
-  },
-  {
-   "id": "afoa:10-28-2026-russell-600",
-   "source": "Alabama Forest Owners' Association",
-   "sourceId": "afoa",
-   "url": "https://afoa.org/hunt/",
-   "name": null,
-   "state": "AL",
-   "county": "Russell",
-   "acres": 600,
-   "price": 6000,
-   "priceText": "$6,000",
-   "per": "season",
-   "term": null,
-   "posted": "2026-10-28",
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": "Turkey season only."
   },
   {
    "id": "afoa:9-2-2026-tishomingo-80",

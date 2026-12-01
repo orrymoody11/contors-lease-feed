@@ -109,8 +109,8 @@ platform readers exit=0
  [
   "afoa",
   true,
-  2,
-  2,
+  1,
+  1,
   ""
  ],
  [
@@ -174,10 +174,12 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 126,
+ "count": 125,
  "states": 18,
  "ok": true,
- "issues": []
+ "issues": [
+  "afoa: now shows no open leases"
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0

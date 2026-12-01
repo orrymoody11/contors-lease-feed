@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-01T00:20:38.933Z",
- "finished": "2026-12-01T00:26:21.185Z",
+ "started": "2026-12-01T12:09:53.560Z",
+ "finished": "2026-12-01T12:15:11.421Z",
  "sources": [
   {
    "id": "forecon",
@@ -40,8 +40,8 @@
    "name": "Alabama Forest Owners' Association",
    "ok": true,
    "http": 200,
-   "count": 2,
-   "expected": 2,
+   "count": 1,
+   "expected": 1,
    "problem": null,
    "skipped": [],
    "attempts": 1,
