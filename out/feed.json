@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T04:31:03.951Z",
+ "updated": "2026-12-01T00:20:38.523Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -8,24 +8,6 @@
    "place": "Perquimans County, NC",
    "term": "7/1/2026 to 6/30/2027",
    "price": "$531.76",
-   "ownAccess": false
-  },
-  {
-   "source": "Premier Hunting Leases",
-   "unit": "161200901",
-   "acres": "1,482.00",
-   "place": "Washington County, NY",
-   "term": "7/1/2026 to 6/30/2027",
-   "price": "$10,350.00",
-   "ownAccess": false
-  },
-  {
-   "source": "Premier Hunting Leases",
-   "unit": "122401101",
-   "acres": "157.00",
-   "place": "Grant County, AR",
-   "term": "7/1/2026 to 6/30/2027",
-   "price": "$1,873.01",
    "ownAccess": false
   },
   {
@@ -39,11 +21,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "122403001",
-   "acres": "241.00",
-   "place": "Hot Spring County, AR",
+   "unit": "122401101",
+   "acres": "157.00",
+   "place": "Grant County, AR",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$2,723.30",
+   "price": "$1,873.01",
    "ownAccess": false
   },
   {
@@ -57,11 +39,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "122409901",
-   "acres": "143.00",
-   "place": "Pike County, AR",
+   "unit": "128754501",
+   "acres": "390.00",
+   "place": "Hardin County, TN",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$1,585.87",
+   "price": "$2,581.80",
    "ownAccess": false
   },
   {
@@ -75,11 +57,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "128754501",
-   "acres": "390.00",
-   "place": "Hardin County, TN",
+   "unit": "136100406",
+   "acres": "29.00",
+   "place": "Bowie County, TX",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$2,581.80",
+   "price": "$370.91",
    "ownAccess": false
   },
   {
@@ -93,11 +75,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "136100406",
-   "acres": "29.00",
-   "place": "Bowie County, TX",
+   "unit": "142300601",
+   "acres": "10.00",
+   "place": "Polk County, TX",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$370.91",
+   "price": "$202.00",
    "ownAccess": false
   },
   {
@@ -111,11 +93,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "142300601",
-   "acres": "10.00",
-   "place": "Polk County, TX",
+   "unit": "154550301",
+   "acres": "94.00",
+   "place": "Liberty County, FL",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$202.00",
+   "price": "$673.98",
    "ownAccess": false
   },
   {
@@ -129,11 +111,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "154550301",
-   "acres": "94.00",
-   "place": "Liberty County, FL",
+   "unit": "154560501",
+   "acres": "2,300.00",
+   "place": "Gulf County, FL",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$673.98",
+   "price": "$19,700.00",
    "ownAccess": false
   },
   {
@@ -147,11 +129,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "154560501",
-   "acres": "2,300.00",
+   "unit": "154560601",
+   "acres": "693.00",
    "place": "Gulf County, FL",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$19,700.00",
+   "price": "$7,796.25",
    "ownAccess": false
   },
   {
@@ -165,11 +147,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "154560601",
-   "acres": "693.00",
-   "place": "Gulf County, FL",
+   "unit": "161200101",
+   "acres": "30.00",
+   "place": "Oswego County, NY",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$7,796.25",
+   "price": "$210.00",
    "ownAccess": false
   },
   {
@@ -183,11 +165,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "161200101",
-   "acres": "30.00",
-   "place": "Oswego County, NY",
+   "unit": "161200401",
+   "acres": "104.00",
+   "place": "Lewis County, NY",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$210.00",
+   "price": "$728.00",
    "ownAccess": false
   },
   {
@@ -201,11 +183,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "161200401",
-   "acres": "104.00",
-   "place": "Lewis County, NY",
+   "unit": "161200601",
+   "acres": "204.00",
+   "place": "Herkimer County, NY",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$728.00",
+   "price": "$1,428.00",
    "ownAccess": false
   },
   {
@@ -219,11 +201,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "161200601",
-   "acres": "204.00",
-   "place": "Herkimer County, NY",
+   "unit": "161200801",
+   "acres": "27.00",
+   "place": "Chenango County, NY",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$1,428.00",
+   "price": "$189.00",
    "ownAccess": false
   },
   {
@@ -237,11 +219,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "161200801",
-   "acres": "27.00",
-   "place": "Chenango County, NY",
+   "unit": "161200901",
+   "acres": "1,482.00",
+   "place": "Washington County, NY",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$189.00",
+   "price": "$10,350.00",
    "ownAccess": false
   },
   {
@@ -435,11 +417,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "GW-10111",
-   "acres": "168",
-   "place": "Greenwood County, SC",
+   "unit": "MN-10100",
+   "acres": "38",
+   "place": "Noxubee County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$2,503.20",
+   "price": "$469.68",
    "ownAccess": false
   },
   {
@@ -453,11 +435,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10100",
-   "acres": "38",
-   "place": "Noxubee County, MS",
+   "unit": "MN-10302",
+   "acres": "37",
+   "place": "Winston County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$469.68",
+   "price": "$469.90",
    "ownAccess": false
   },
   {
@@ -471,11 +453,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10302",
-   "acres": "37",
-   "place": "Winston County, MS",
+   "unit": "MN-10306",
+   "acres": "80",
+   "place": "Choctaw County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$469.90",
+   "price": "$1,160.80",
    "ownAccess": false
   },
   {
@@ -489,11 +471,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10306",
-   "acres": "80",
-   "place": "Choctaw County, MS",
+   "unit": "MN-10310",
+   "acres": "41",
+   "place": "Kemper County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$1,160.80",
+   "price": "$500.20",
    "ownAccess": false
   },
   {
@@ -507,11 +489,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10310",
-   "acres": "41",
+   "unit": "MN-10311",
+   "acres": "164",
    "place": "Kemper County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$500.20",
+   "price": "$2,356.68",
    "ownAccess": false
   },
   {
@@ -521,15 +503,6 @@
    "place": "Smith County, MS",
    "term": "6/1/2026 to 5/31/2027",
    "price": "$126.99",
-   "ownAccess": false
-  },
-  {
-   "source": "Green Diamond Recreation",
-   "unit": "MN-10311",
-   "acres": "164",
-   "place": "Kemper County, MS",
-   "term": "6/1/2026 to 5/31/2027",
-   "price": "$2,356.68",
    "ownAccess": false
   },
   {

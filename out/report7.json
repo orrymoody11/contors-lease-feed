@@ -1,21 +1,21 @@
 {
  "fatal": null,
- "started": "2026-11-30T04:31:04.374Z",
- "finished": "2026-11-30T04:36:43.021Z",
+ "started": "2026-12-01T00:20:38.933Z",
+ "finished": "2026-12-01T00:26:21.185Z",
  "sources": [
   {
    "id": "forecon",
    "name": "FORECON",
    "ok": true,
    "http": 200,
-   "count": 7,
-   "expected": 7,
+   "count": 6,
+   "expected": 6,
    "problem": null,
    "skipped": [],
    "attempts": 1,
    "seen": null,
    "pages": 1,
-   "photoCheck": "7 pictures read, 0 stamped",
+   "photoCheck": "6 pictures read, 0 stamped",
    "pageTitle": "Available HuntLease Listings | FORECON Inc."
   },
   {

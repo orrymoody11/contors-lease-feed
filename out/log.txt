@@ -41,15 +41,15 @@ found 0 vulnerabilities
  [
   "premier",
   true,
-  28,
-  28,
+  26,
+  26,
   ""
  ],
  [
   "greendiamond",
   true,
-  31,
-  31,
+  30,
+  30,
   ""
  ],
  [
@@ -95,8 +95,8 @@ platform readers exit=0
  [
   "forecon",
   true,
-  7,
-  7,
+  6,
+  6,
   ""
  ],
  [
@@ -174,8 +174,8 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 130,
- "states": 19,
+ "count": 126,
+ "states": 18,
  "ok": true,
  "issues": []
 }
