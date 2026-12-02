@@ -1,0 +1,21 @@
+{
+  "about": "Leases sent in by the landowner or manager and approved by hand. Show only what the owner asked to be shown: no personal contact details. Each entry leaves the feed after its 'expires' date unless renewed.",
+  "leases": [
+    {
+      "id": "mckinley-island-ky",
+      "name": "McKinley Island",
+      "state": "KY",
+      "county": "Crittenden",
+      "acres": 170,
+      "price": 8000,
+      "per": "year",
+      "game": "Waterfowl",
+      "note": "Waterfowl only. Ohio River island near Tolu. Exclusive, self-guided lease for one hunter or one existing group; the price covers the whole group. Bring your own boat, blinds and decoys. Access depends on river levels.",
+      "url": "https://www.craigslist.org/view/d/cave-in-rock-170-acre-ohio-river-duck/f1ghSke3xa5qyZuKCTw3yx",
+      "lat": 37.45323,
+      "lng": -88.19962,
+      "added": "2026-12-01",
+      "expires": "2026-12-31"
+    }
+  ]
+}

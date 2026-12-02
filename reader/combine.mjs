@@ -3,10 +3,12 @@
 // Guards: a failed source keeps its last good listings (up to 3 days); a sudden drop counts as a failure;
 // tracts under 10 acres are left out (auctions excepted); an aggregator's copy of a lease is dropped
 // when the lister's own page is also in the feed.
+// Owner-listed leases (reader/owner.json) are sent in by the landowner or manager and approved by hand.
+// Each one carries an end date and leaves the feed on that date unless it is renewed.
 import fs from 'node:fs';
 
 export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
-  forecon: 'timber', bullcreek: 'timber', larson: 'timber', growingassets: 'timber', afoa: 'market', ushunts: 'market', nebraska: 'public' };
+  forecon: 'timber', bullcreek: 'timber', larson: 'timber', growingassets: 'timber', afoa: 'market', ushunts: 'market', nebraska: 'public', owner: 'market' };
 export const ORBIS_URL = { premier: 'https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx', greendiamond: 'https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx',
   legacy: 'https://huntingleases.legacywildlife.com/AvailableAreas/SearchProperties.aspx', kingwood: 'https://hunt.kingwoodforestry.com/AvailableAreas/SearchProperties.aspx',
   ctc: 'https://ctchunting.com/AvailableAreas/SearchProperties.aspx', bird: 'https://hunt.birdforestry.com/AvailableAreas/SearchProperties.aspx',
@@ -47,7 +49,34 @@ export function fromOther(l) {
   return out;
 }
 
-export function combine({ orbisFeed, orbisReport, feed7, report7, prev: prevIn, now = new Date() }) {
+// Owner-listed leases. Returns { leases, bad, expired, soon }. A row with a missing or wrong field is left out and
+// reported, never guessed at. Nothing but the fields below reaches the feed, so no personal contact details can.
+export const OWNER = { id: 'owner', name: 'Private owner' };
+export function readOwner(file, now = new Date()) {
+  const today = now.toISOString().slice(0, 10), leases = [], bad = [], expired = [], soon = [];
+  const isDate = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d + 'T12:00:00Z'));
+  const text = (v) => typeof v === 'string' && v.trim() ? v.trim() : null;
+  const ids = new Set();
+  for (const l of file?.leases || []) {
+    const why = !l || typeof l !== 'object' ? 'not an entry' : !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.id || '') ? 'id' : ids.has(l.id) ? 'id used twice' : !/^[A-Z]{2}$/.test(l.state || '') ? 'state'
+      : !text(l.county) ? 'county' : !(typeof l.acres === 'number' && l.acres > 0) ? 'acres' : !(l.price == null || (typeof l.price === 'number' && l.price > 0)) ? 'price'
+      : !(l.per == null || l.per === 'year' || l.per === 'season') ? 'per' : !/^https:\/\/[^\s"<>]+$/.test(l.url || '') ? 'url' : !isDate(l.expires) ? 'expires'
+      : !(l.lat == null && l.lng == null) && !(typeof l.lat === 'number' && typeof l.lng === 'number' && Math.abs(l.lat) <= 90 && Math.abs(l.lng) <= 180) ? 'lat/lng' : null;
+    if (why) { bad.push(`${String((l && l.id) || '(no id)').replace(/[^\w -]/g, '?').slice(0, 40)}: ${why}`); continue; }
+    ids.add(l.id);
+    if (l.expires < today) { expired.push(`owner:${l.id} (ended ${l.expires})`); continue; }
+    const left = Math.round((new Date(l.expires + 'T12:00:00Z') - new Date(today + 'T12:00:00Z')) / 864e5);
+    if (left <= 5) soon.push(`owner:${l.id} (${left} day${left === 1 ? '' : 's'} left)`);
+    const out = { id: `owner:${l.id}`, sourceId: OWNER.id, source: OWNER.name, kind: KIND.owner, url: l.url, unit: l.id, name: text(l.name), state: l.state, county: countyName(l.county.trim(), l.state),
+      acres: l.acres, price: l.price ?? null, per: l.price == null ? null : l.per ?? null, term: text(l.term), note: text(l.note) || (l.price == null ? 'Price not posted; contact the lister.' : null) };
+    if (text(l.game)) out.game = l.game.trim();
+    if (l.lat != null) { out.lat = l.lat; out.lng = l.lng; }
+    leases.push(out);
+  }
+  return { leases, bad, expired, soon };
+}
+
+export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: prevIn, now = new Date() }) {
   const prev = prevIn && { ...prevIn, leases: (prevIn.leases || []).filter(l => !RETIRED.has(l.sourceId)), sources: (prevIn.sources || []).filter(s => !RETIRED.has(s.id)) };
   const nowIso = now.toISOString();
   const status = {};
@@ -57,13 +86,16 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, prev: prevIn, 
   let fresh = [];
   for (const l of orbisFeed?.leases || []) { const s = byName[l.source]; if (s) fresh.push(fromOrbis(l, s)); }
   for (const l of feed7?.leases || []) { fresh.push(fromOther(l)); if (status[l.sourceId]) status[l.sourceId].name = l.source; }
+  let own = null;
+  if (owner === null || (owner !== undefined && !Array.isArray(owner.leases))) status[OWNER.id] = { ...OWNER, ok: false, count: 0, problem: 'owner.json could not be read' };
+  else if (owner !== undefined) { own = readOwner(owner, now); fresh.push(...own.leases); status[OWNER.id] = { ...OWNER, ok: true, count: own.leases.length, problem: null }; }
   const prevById = Object.fromEntries((prev?.leases || []).map(l => [l.id, l]));
   const prevSrc = Object.fromEntries((prev?.sources || []).map(s => [s.id, s]));
   const issues = [];
   // sudden drop counts as a failure
   for (const s of Object.values(status)) {
     const p = prevSrc[s.id];
-    if (s.ok && p && p.count >= DROP_MIN && s.count < p.count * DROP_SHARE) { s.ok = false; s.problem = `count fell from ${p.count} to ${s.count}`; }
+    if (s.ok && s.id !== OWNER.id && p && p.count >= DROP_MIN && s.count < p.count * DROP_SHARE) { s.ok = false; s.problem = `count fell from ${p.count} to ${s.count}`; }
     if (!s.ok) issues.push(`${s.id}: ${s.problem || 'failed'}`);
   }
   // a source missing from this run entirely (e.g. its reader crashed) is a failure too
@@ -98,14 +130,17 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, prev: prevIn, 
   for (const l of out) { const k = [l.state, l.county, l.acres, l.price].join('|'); if (seen[k] && seen[k] !== l.sourceId) issues.push(`possible duplicate: ${l.id} and a ${seen[k]} lease`); seen[k] = l.sourceId; }
   out.sort((a, b) => a.state.localeCompare(b.state) || (a.county || '').localeCompare(b.county || '') || (b.acres || 0) - (a.acres || 0));
   const sources = Object.values(status).sort((a, b) => a.id.localeCompare(b.id)).map(s => ({ id: s.id, name: s.name || prevSrc[s.id]?.name || null, ok: s.ok, count: out.filter(l => l.sourceId === s.id).length, lastGood: s.lastGood || null, problem: s.ok ? null : s.problem }));
-  for (const s of sources) if (s.ok && s.count === 0 && (prevSrc[s.id]?.count || 0) > 0) issues.push(`${s.id}: now shows no open leases`);
+  for (const s of sources) if (s.ok && s.id !== OWNER.id && s.count === 0 && (prevSrc[s.id]?.count || 0) > 0) issues.push(`${s.id}: now shows no open leases`);
+  for (const b of own?.bad || []) issues.push(`owner: entry left out, check its ${b.split(': ')[1]} (${b.split(': ')[0]})`);
+  for (const e of own?.soon || []) issues.push(`ending soon: ${e}`);
   return { feed: { version: 1, updated: nowIso, count: out.length, states: [...new Set(out.map(l => l.state))].sort(), sources, leases: out },
-    report: { updated: nowIso, ok: sources.every(s => s.ok), issues, leftOutSmall: small.map(l => `${l.id} (${l.acres} acres)`), droppedCopies: dropped } };
+    report: { updated: nowIso, ok: sources.every(s => s.ok) && !(own?.bad.length), issues, leftOutSmall: small.map(l => `${l.id} (${l.acres} acres)`), droppedCopies: dropped, ...(own ? { ownerEnded: own.expired } : {}) } };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const rd = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return null; } };
-  const { feed, report } = combine({ orbisFeed: rd('out/feed.json'), orbisReport: rd('out/report.json'), feed7: rd('out/feed7.json'), report7: rd('out/report7.json'), prev: rd('out/leases.json') });
+  const { feed, report } = combine({ orbisFeed: rd('out/feed.json'), orbisReport: rd('out/report.json'), feed7: rd('out/feed7.json'), report7: rd('out/report7.json'),
+    owner: fs.existsSync('reader/owner.json') ? rd('reader/owner.json') : undefined, prev: rd('out/leases.json') });
   fs.writeFileSync('out/leases.json', JSON.stringify(feed));
   fs.writeFileSync('out/leases-report.json', JSON.stringify(report, null, 1));
   console.log(JSON.stringify({ count: feed.count, states: feed.states.length, ok: report.ok, issues: report.issues }, null, 1));

@@ -1,6 +1,7 @@
 // Offline test of the feed combiner and its guards.
 import assert from 'node:assert/strict';
-import { combine } from './combine.mjs';
+import fs from 'node:fs';
+import { combine, readOwner } from './combine.mjs';
 const T0 = new Date('2026-11-25T12:00:00Z'), T1 = new Date('2026-11-26T00:00:00Z'), T5 = new Date('2026-11-30T00:00:00Z');
 const orbisReport = (ok = true, n = 5) => ({ fatal: null, sources: [{ id: 'premier', name: 'Premier Hunting Leases', ok, count: n }, { id: 'kingwood', name: 'Kingwood Forestry', ok: true, count: 2 }, { id: 'bird', name: 'Bird Forestry', ok: true, count: 1 }] });
 const prem = (n) => Array.from({ length: n }, (_, i) => ({ source: 'Premier Hunting Leases', unit: 'P' + i, acres: String(40 + i), place: 'Perquimans County, NC', term: '7/1/2026 to 6/30/2027', price: '$500.00' }));
@@ -56,4 +57,68 @@ assert.match(report.issues.join(), /bullcreek: not in this run/); assert.ok(feed
 { const withTir = { ...first, leases: [...first.leases, { ...first.leases[0], id: 'tir:X', sourceId: 'tir', source: 'TIR' }], sources: [...first.sources, { id: 'tir', name: 'TIR', ok: true, count: 1 }] };
   ({ feed, report } = combine({ orbisFeed: orbisFeed(), orbisReport: orbisReport(), feed7, report7, prev: withTir, now: T1 }));
   assert.equal(feed.leases.filter(l => l.sourceId === 'tir').length, 0); assert.ok(!feed.sources.find(s => s.id === 'tir')); assert.doesNotMatch(report.issues.join(), /tir/); }
+
+// ---- owner-listed leases (reader/owner.json) ----
+{ const row = (o = {}) => ({ id: 'island-ky', name: 'Some Island', state: 'KY', county: 'Crittenden', acres: 170, price: 8000, per: 'year', game: 'Waterfowl', note: 'Waterfowl only.', url: 'https://example.org/ad/1', lat: 37.45, lng: -88.2, added: '2026-11-25', expires: '2026-12-25', email: 'owner@example.org', phone: '555-0100', ...o });
+  const base = { orbisFeed: orbisFeed(), orbisReport: orbisReport(), feed7, report7 };
+  // not in use (no file): nothing changes, no owner source
+  ({ feed, report } = combine({ ...base, prev: null, now: T0 }));
+  assert.ok(!feed.sources.find(s => s.id === 'owner')); assert.ok(!('ownerEnded' in report));
+  // one good entry
+  ({ feed, report } = combine({ ...base, owner: { leases: [row()] }, prev: null, now: T0 }));
+  const o = id('owner:island-ky'); assert.ok(o, 'owner lease is in the feed'); assert.equal(report.ok, true, report.issues.join());
+  assert.deepEqual(o, { id: 'owner:island-ky', sourceId: 'owner', source: 'Private owner', kind: 'market', url: 'https://example.org/ad/1', unit: 'island-ky', name: 'Some Island', state: 'KY', county: 'Crittenden County',
+    acres: 170, price: 8000, per: 'year', term: null, note: 'Waterfowl only.', game: 'Waterfowl', lat: 37.45, lng: -88.2, firstSeen: T0.toISOString(), lastSeen: T0.toISOString(), pricePerAcre: 47.06 });
+  assert.ok(!JSON.stringify(feed).includes('owner@example.org') && !JSON.stringify(feed).includes('555-0100'), 'contact details never reach the feed');
+  assert.deepEqual(feed.sources.find(s => s.id === 'owner'), { id: 'owner', name: 'Private owner', ok: true, count: 1, lastGood: T0.toISOString(), problem: null });
+  assert.ok(feed.states.includes('KY')); assert.equal(feed.count, 13);
+  const withOwner = feed;
+  // next run keeps the first-seen date
+  ({ feed, report } = combine({ ...base, owner: { leases: [row()] }, prev: withOwner, now: T1 }));
+  assert.equal(id('owner:island-ky').firstSeen, T0.toISOString()); assert.equal(id('owner:island-ky').lastSeen, T1.toISOString());
+  // taken down on purpose: gone at once, no alert, nothing carried over
+  ({ feed, report } = combine({ ...base, owner: { leases: [] }, prev: withOwner, now: T1 }));
+  assert.ok(!id('owner:island-ky')); assert.equal(report.ok, true, report.issues.join()); assert.doesNotMatch(report.issues.join(), /owner/);
+  { const many = { leases: [1, 2, 3, 4, 5, 6].map(n => row({ id: 'x' + n, acres: 100 + n })) };
+    const r1 = combine({ ...base, owner: many, prev: null, now: T0 });
+    const r2 = combine({ ...base, owner: { leases: many.leases.slice(0, 1) }, prev: r1.feed, now: T1 });
+    assert.equal(r2.feed.leases.filter(l => l.sourceId === 'owner').length, 1, 'removing most owner listings is not treated as a broken source'); assert.equal(r2.report.ok, true); }
+  // past its end date: left out and noted. Last day: still shown. Close to the end: flagged
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ expires: '2026-11-24' })] }, prev: withOwner, now: T0 }));
+  assert.ok(!id('owner:island-ky')); assert.deepEqual(report.ownerEnded, ['owner:island-ky (ended 2026-11-24)']); assert.equal(report.ok, true);
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ expires: '2026-11-25' })] }, prev: null, now: T0 }));
+  assert.ok(id('owner:island-ky'), 'shown through its last day'); assert.match(report.issues.join(), /ending soon: owner:island-ky \(0 days left\)/);
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ expires: '2026-12-01' })] }, prev: null, now: T0 }));
+  assert.doesNotMatch(report.issues.join(), /ending soon/);
+  // a wrong field leaves that one entry out, keeps the good ones, and raises the alert
+  for (const [bad, why] of [[{ state: 'Kentucky' }, 'state'], [{ acres: '170' }, 'acres'], [{ acres: 0 }, 'acres'], [{ url: 'http://example.org/x' }, 'url'], [{ url: 'javascript:alert(1)' }, 'url'], [{ url: 'https://a.b/"><script>' }, 'url'],
+    [{ expires: 'soon' }, 'expires'], [{ expires: undefined }, 'expires'], [{ id: 'Bad Id' }, 'id'], [{ county: '' }, 'county'], [{ price: '8000' }, 'price'], [{ price: -5 }, 'price'], [{ per: 'week' }, 'per'], [{ lat: 37.4, lng: undefined }, 'lat/lng'], [{ lat: 137, lng: -88 }, 'lat/lng']]) {
+    ({ feed, report } = combine({ ...base, owner: { leases: [row({ id: 'good-one', acres: 60 }), row(bad)] }, prev: null, now: T0 }));
+    assert.ok(id('owner:good-one'), 'good entry kept: ' + why); assert.equal(feed.leases.filter(l => l.sourceId === 'owner').length, 1, why); assert.equal(report.ok, false, why);
+    assert.match(report.issues.join(), new RegExp('owner: entry left out, check its ' + why.replace('/', '\\/')), why); }
+  ({ feed, report } = combine({ ...base, owner: { leases: [row(), row()] }, prev: null, now: T0 }));
+  assert.equal(feed.leases.filter(l => l.sourceId === 'owner').length, 1); assert.match(report.issues.join(), /id used twice/);
+  ({ feed, report } = combine({ ...base, owner: { leases: [null, 'x', row()] }, prev: null, now: T0 })); assert.ok(id('owner:island-ky')); assert.equal(report.ok, false);
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ id: 'a\nb: c=d' })] }, prev: null, now: T0 })); assert.ok(!/[\n=]/.test(report.issues.join('; ')), 'a bad id cannot break the alert line');
+  // no price given: says so, claims no billing period
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ price: null, note: undefined })] }, prev: null, now: T0 }));
+  assert.equal(id('owner:island-ky').price, null); assert.equal(id('owner:island-ky').per, null); assert.equal(id('owner:island-ky').note, 'Price not posted; contact the lister.'); assert.ok(!('pricePerAcre' in id('owner:island-ky')));
+  // optional fields can be absent; Louisiana still gets "Parish"
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ state: 'LA', county: 'Caddo', name: undefined, game: undefined, lat: undefined, lng: undefined, per: undefined })] }, prev: null, now: T0 }));
+  assert.equal(id('owner:island-ky').county, 'Caddo Parish'); assert.equal(id('owner:island-ky').name, null); assert.ok(!('game' in id('owner:island-ky')) && !('lat' in id('owner:island-ky'))); assert.equal(id('owner:island-ky').per, null);
+  // under 10 acres is left out like any other lease
+  ({ feed, report } = combine({ ...base, owner: { leases: [row({ acres: 6 })] }, prev: null, now: T0 })); assert.ok(!id('owner:island-ky')); assert.match(report.leftOutSmall.join(), /owner:island-ky/);
+  // unreadable file: alert, and the last good owner listings stay for now
+  for (const broken of [null, {}, { leases: 'x' }, []]) {
+    ({ feed, report } = combine({ ...base, owner: broken, prev: withOwner, now: T1 }));
+    assert.ok(id('owner:island-ky'), 'kept while the file is broken'); assert.equal(report.ok, false); assert.match(report.issues.join(), /owner: owner\.json could not be read/); }
+  ({ feed, report } = combine({ ...base, owner: null, prev: withOwner, now: T5 })); assert.ok(!id('owner:island-ky'), 'dropped after 3 days of a broken file');
+  // the other sources are untouched by all of this
+  { const a = combine({ ...base, prev: null, now: T0 }).feed, b = combine({ ...base, owner: { leases: [row()] }, prev: null, now: T0 }).feed;
+    assert.deepEqual(b.leases.filter(l => l.sourceId !== 'owner'), a.leases); assert.deepEqual(b.sources.filter(s => s.id !== 'owner'), a.sources); }
+  // the real file in this repository is valid as it stands
+  { const real = JSON.parse(fs.readFileSync(new URL('./owner.json', import.meta.url), 'utf8')); const r = readOwner(real, new Date(0));
+    assert.deepEqual(r.bad, [], 'reader/owner.json has a bad entry: ' + r.bad.join('; ')); assert.equal(r.leases.length, real.leases.length);
+    for (const l of r.leases) assert.ok(!/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/.test(JSON.stringify(l)), 'no email or phone in an owner listing: ' + l.id); }
+}
 console.log('all combine tests passed');
