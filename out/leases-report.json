@@ -1,9 +1,7 @@
 {
- "updated": "2026-12-01T12:15:11.467Z",
+ "updated": "2026-12-02T02:55:32.009Z",
  "ok": true,
- "issues": [
-  "afoa: now shows no open leases"
- ],
+ "issues": [],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",
@@ -12,5 +10,6 @@
  ],
  "droppedCopies": [
   "afoa:9-2-2026-tishomingo-80 (same as Growing Assets)"
- ]
+ ],
+ "ownerEnded": []
 }

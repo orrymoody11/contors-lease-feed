@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T12:09:53.232Z",
+ "updated": "2026-12-02T02:50:25.445Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -372,11 +372,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10333",
-   "acres": "40",
+   "unit": "MN-10336",
+   "acres": "41",
    "place": "Winston County, MS",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$559.20",
+   "price": "$600.24",
    "ownAccess": false
   },
   {
@@ -390,24 +390,6 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10336",
-   "acres": "41",
-   "place": "Winston County, MS",
-   "term": "6/1/2026 to 5/31/2027",
-   "price": "$600.24",
-   "ownAccess": false
-  },
-  {
-   "source": "Green Diamond Recreation",
-   "unit": "DM-10057",
-   "acres": "94",
-   "place": "Escambia County, AL",
-   "term": "6/1/2026 to 5/31/2027",
-   "price": "$1,259.60",
-   "ownAccess": false
-  },
-  {
-   "source": "Green Diamond Recreation",
    "unit": "MS-10318",
    "acres": "99",
    "place": "Clarke County, MS",
@@ -417,11 +399,11 @@
   },
   {
    "source": "Green Diamond Recreation",
-   "unit": "MN-10100",
-   "acres": "38",
-   "place": "Noxubee County, MS",
+   "unit": "DM-10057",
+   "acres": "94",
+   "place": "Escambia County, AL",
    "term": "6/1/2026 to 5/31/2027",
-   "price": "$469.68",
+   "price": "$1,259.60",
    "ownAccess": false
   },
   {

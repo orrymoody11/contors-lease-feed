@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-01T12:09:16.504Z",
- "finished": "2026-12-01T12:09:53.232Z",
+ "started": "2026-12-02T02:49:49.148Z",
+ "finished": "2026-12-02T02:50:25.445Z",
  "sources": [
   {
    "id": "premier",
@@ -20,13 +20,13 @@
    "id": "greendiamond",
    "name": "Green Diamond Recreation",
    "ok": true,
-   "stated": 30,
+   "stated": 28,
    "pages": 1,
    "note": "",
    "http": 200,
    "title": "Green Diamond",
    "complete": true,
-   "count": 30,
+   "count": 28,
    "missing": 0
   },
   {
