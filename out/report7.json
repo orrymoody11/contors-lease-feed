@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-03T13:50:03.938Z",
- "finished": "2026-12-03T13:55:06.558Z",
+ "started": "2026-12-03T22:19:06.423Z",
+ "finished": "2026-12-03T22:24:48.644Z",
  "sources": [
   {
    "id": "forecon",
@@ -114,8 +114,8 @@
    "name": "American Forest Management",
    "ok": true,
    "http": 200,
-   "count": 32,
-   "expected": 32,
+   "count": 31,
+   "expected": 31,
    "problem": null,
    "skipped": [
     "59485 (Hunt Permit - Drive-in)",

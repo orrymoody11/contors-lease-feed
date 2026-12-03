@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T13:55:06.558Z",
+ "updated": "2026-12-03T22:24:48.644Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -897,26 +897,6 @@
    "acres": 2268,
    "price": 16420.32,
    "priceText": "$16,420.32",
-   "per": null,
-   "term": null,
-   "posted": null,
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": null,
-   "place": null
-  },
-  {
-   "id": "afm:50889",
-   "source": "American Forest Management",
-   "sourceId": "afm",
-   "url": "https://afmhuntportal.com/huntersportal",
-   "name": "Property 50889",
-   "state": "LA",
-   "county": "Morehouse",
-   "acres": 29.07,
-   "price": 232.56,
-   "priceText": "$232.56",
    "per": null,
    "term": null,
    "posted": null,
