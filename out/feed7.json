@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T18:35:45.547Z",
+ "updated": "2026-12-03T13:55:06.558Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -247,29 +247,6 @@
    "lat": null,
    "lng": null,
    "note": null
-  },
-  {
-   "id": "nebraska:loup-county-36-24-19w",
-   "source": "Nebraska Board of Educational Lands and Funds",
-   "sourceId": "nebraska",
-   "url": "https://belf.nebraska.gov/recleases/reclease-loup24.html",
-   "name": "Calamus River #24 (36-24-19W)",
-   "state": "NE",
-   "county": "Loup",
-   "acres": null,
-   "price": 26048.68,
-   "priceText": "2027 rent listed: $26,048.68 (final rent set at auction)",
-   "per": "year",
-   "term": null,
-   "posted": null,
-   "auction": {
-    "date": "2026-12-02",
-    "time": "2:00 p.m.",
-    "place": "Loup County Courthouse, Taylor, Nebraska"
-   },
-   "lat": null,
-   "lng": null,
-   "note": "Public auction; rent is set by bidding. Acreage is on the auction notice."
   },
   {
    "id": "growingassets:HPT07",

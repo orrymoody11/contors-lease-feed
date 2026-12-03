@@ -123,8 +123,8 @@ platform readers exit=0
  [
   "nebraska",
   true,
-  1,
-  1,
+  0,
+  0,
   ""
  ],
  [
@@ -174,10 +174,12 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 124,
- "states": 19,
+ "count": 123,
+ "states": 18,
  "ok": true,
- "issues": []
+ "issues": [
+  "nebraska: now shows no open leases"
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0

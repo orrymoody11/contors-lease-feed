@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-02T18:30:29.700Z",
- "finished": "2026-12-02T18:35:45.547Z",
+ "started": "2026-12-03T13:50:03.938Z",
+ "finished": "2026-12-03T13:55:06.558Z",
  "sources": [
   {
    "id": "forecon",
@@ -70,8 +70,8 @@
    "name": "Nebraska Board of Educational Lands and Funds",
    "ok": true,
    "http": 200,
-   "count": 1,
-   "expected": 1,
+   "count": 0,
+   "expected": 0,
    "problem": null,
    "skipped": [
     "Boyd County 16-33-10W",
@@ -84,6 +84,7 @@
     "Jefferson County 36-01-02E",
     "Jefferson County 12-01-03E",
     "Lincoln County 16-12-28W",
+    "Loup County 36-24-19W",
     "Rock County 16,21-32N-17W",
     "Wheeler County 16-21-12W"
    ],

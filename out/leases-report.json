@@ -1,7 +1,9 @@
 {
- "updated": "2026-12-02T18:35:45.582Z",
+ "updated": "2026-12-03T13:55:06.599Z",
  "ok": true,
- "issues": [],
+ "issues": [
+  "nebraska: now shows no open leases"
+ ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",
