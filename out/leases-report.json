@@ -1,7 +1,9 @@
 {
- "updated": "2026-12-04T11:47:32.009Z",
- "ok": true,
- "issues": [],
+ "updated": "2026-12-04T20:00:15.093Z",
+ "ok": false,
+ "issues": [
+  "bird: Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+ ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",

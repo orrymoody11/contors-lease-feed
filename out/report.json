@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-04T11:41:26.467Z",
- "finished": "2026-12-04T11:42:04.579Z",
+ "started": "2026-12-04T19:53:40.357Z",
+ "finished": "2026-12-04T19:55:00.029Z",
  "sources": [
   {
    "id": "premier",
@@ -71,14 +71,13 @@
   {
    "id": "bird",
    "name": "Bird Forestry",
-   "ok": true,
-   "stated": 1,
-   "pages": 1,
-   "note": "",
+   "ok": false,
+   "stated": null,
+   "pages": 0,
+   "note": "Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
    "http": 200,
    "title": "Search Properties Bird Forestry Hunting Leases",
-   "complete": true,
-   "count": 1,
+   "count": 0,
    "missing": 0
   },
   {

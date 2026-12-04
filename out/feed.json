@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T11:42:04.579Z",
+ "updated": "2026-12-04T19:55:00.029Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -549,15 +549,6 @@
    "term": "Jun 01, 2026 to May 31, 2027",
    "price": "$442.00",
    "ownAccess": true
-  },
-  {
-   "source": "Bird Forestry",
-   "unit": "167",
-   "acres": "80",
-   "place": "Bienville County, LA",
-   "term": "8/1/2026 to 7/31/2027",
-   "price": "$919.60",
-   "ownAccess": false
   },
   {
    "source": "Campbell Global",

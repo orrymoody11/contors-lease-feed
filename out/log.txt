@@ -32,7 +32,7 @@ tesseract 5.5.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 2s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -75,10 +75,10 @@ found 0 vulnerabilities
  ],
  [
   "bird",
-  true,
-  1,
-  1,
-  ""
+  false,
+  null,
+  0,
+  "Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
  ],
  [
   "campbell",
@@ -176,8 +176,10 @@ other readers exit=0
 {
  "count": 122,
  "states": 18,
- "ok": true,
- "issues": []
+ "ok": false,
+ "issues": [
+  "bird: Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0
