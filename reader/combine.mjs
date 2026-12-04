@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 
 export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
+  reynolds: 'timber', westervelt: 'timber', steed: 'timber', flytimber: 'timber', alstate: 'public',
   forecon: 'timber', bullcreek: 'timber', larson: 'timber', growingassets: 'timber', afoa: 'market', ushunts: 'market', nebraska: 'public', owner: 'market' };
 export const ORBIS_URL = { premier: 'https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx', greendiamond: 'https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx',
   legacy: 'https://huntingleases.legacywildlife.com/AvailableAreas/SearchProperties.aspx', kingwood: 'https://hunt.kingwoodforestry.com/AvailableAreas/SearchProperties.aspx',
@@ -45,6 +46,7 @@ export function fromOther(l) {
   if (l.sourceId === 'afm') out.note = 'Find it by property ID on the lister\'s page.';
   if (l.sourceId === 'larson') out.name = `${l.acres} acres in ${out.county}`;
   if (l.sourceId === 'nebraska') { out.per = 'auction'; out.auction = l.auction; out.priceLabel = l.priceText; }
+  if (l.sourceId === 'alstate') { out.per = 'auction'; out.auction = l.auction; out.priceLabel = l.priceText; out.note = l.note; }
   if (l.lat != null) { out.lat = l.lat; out.lng = l.lng; }
   return out;
 }
@@ -92,10 +94,14 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
   const prevById = Object.fromEntries((prev?.leases || []).map(l => [l.id, l]));
   const prevSrc = Object.fromEntries((prev?.sources || []).map(s => [s.id, s]));
   const issues = [];
+  // a lease whose auction or bid date has passed has ended; it is neither a lost listing nor one to carry over
+  const today = nowIso.slice(0, 10), ended = (l) => !!(l.auction && l.auction.date && l.auction.date < today);
+  const prevLive = {}; for (const l of prev?.leases || []) if (!ended(l)) prevLive[l.sourceId] = (prevLive[l.sourceId] || 0) + 1;
   // sudden drop counts as a failure
   for (const s of Object.values(status)) {
     const p = prevSrc[s.id];
-    if (s.ok && s.id !== OWNER.id && p && p.count >= DROP_MIN && s.count < p.count * DROP_SHARE) { s.ok = false; s.problem = `count fell from ${p.count} to ${s.count}`; }
+    const was = p ? Math.min(p.count, prevLive[s.id] || 0) : 0;
+    if (s.ok && s.id !== OWNER.id && p && was >= DROP_MIN && s.count < was * DROP_SHARE) { s.ok = false; s.problem = `count fell from ${was} to ${s.count}`; }
     if (!s.ok) issues.push(`${s.id}: ${s.problem || 'failed'}`);
   }
   // a source missing from this run entirely (e.g. its reader crashed) is a failure too
@@ -105,7 +111,7 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
   // failed source: keep its last good listings until they are STALE_DAYS old
   for (const s of Object.values(status)) {
     if (s.ok) continue;
-    const keep = (prev?.leases || []).filter(l => l.sourceId === s.id && (now - new Date(l.lastSeen)) / 864e5 <= STALE_DAYS);
+    const keep = (prev?.leases || []).filter(l => l.sourceId === s.id && (now - new Date(l.lastSeen)) / 864e5 <= STALE_DAYS && !ended(l));
     leases.push(...keep);
     s.count = keep.length; s.lastGood = prevSrc[s.id]?.lastGood || null; s.carried = keep.length;
   }

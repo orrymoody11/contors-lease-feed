@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import * as S from './sources.mjs';
 import * as M from './more.mjs';
 import * as P from './pageload.mjs';
+import * as A from './statelands.mjs';
 
 const SOURCES = [
   { id: 'forecon', name: 'FORECON', url: 'https://www.foreconinc.com/services/huntlease/available-huntlease-listings', parse: (s, p) => S.parseForecon(s, p.text, p.links) },
@@ -17,6 +18,13 @@ const SOURCES = [
   { id: 'bluesky', name: 'Blue Sky Real Estate', url: 'https://www.blueskyparealestate.com/hunting-properties-2/', parse: (s, p) => M.parseBlueSky(s, p.text, p.links) },
   { id: 'redrock', name: 'Red Rock Wildlife', url: 'https://redrockwildlife.com/hunting-leases/', parse: (s, p) => M.parseRedRock(s, p.text) },
   { id: 'martinranch', name: 'Martin Ranch Management', url: 'https://www.martinranch.com/leases/', parse: (s, p) => M.parseMartinRanch(s, p.text, p.links) },
+  { id: 'reynolds', name: 'Reynolds Forestry', url: 'https://www.reynoldsforestry.com/Hunting_Leases/Hunting_Lease_Page.htm', parse: (s, p) => M.parseReynolds(s, p.text) },
+  // post leases only now and then: pass while the page says none are open, fail (flag the run) once that line is gone
+  { id: 'westervelt', name: 'Westervelt Wildlife Services', url: 'https://westerveltwildlife.com/hunting-leases/available-leases/', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^Available Leases$/i, none: /^No Available Leases\.?$/i }) },
+  { id: 'steed', name: 'Steed Timber', url: 'https://www.steedtimber.com/hunting.html', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /tracts available for hunting lease/i, none: /^No Tracts available\.?$/i }) },
+  { id: 'flytimber', name: 'Fly Timber', url: 'https://www.flytimber.com/buy-sell-or-lease-land/', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^LAND FOR LEASE$/i, none: /all lease options are full/i }) },
+  // Alabama State Lands: sealed-bid rounds; the tract list and deadline are in the round's bid notice (PDF)
+  { id: 'alstate', name: 'Alabama State Lands Division', url: 'https://www.outdooralabama.com/public-notices/hunting-leases', prepare: (p, ctx) => A.loadNotice(p, (u) => grab(ctx, u, true)), parse: (s, p) => A.parseAlState(s, p.notice) },
   { id: 'ushunts', name: 'US Hunts', url: 'https://ushunts.com/collections/available-leases', parse: (s, p) => S.parseUsHunts(s, p.text, p.products, p.states) },
 ];
 
@@ -59,6 +67,7 @@ try {
         }
         r.stateFilter = opts.filter(o => /state/i.test(o.name)).map(o => o.name + '=' + o.value);
       }
+      if (s.prepare) await s.prepare(p, ctx);
       Object.assign(r, P.soldFilter(P.parsePages(t => s.parse(s, { ...p, text: t }), p.texts.length ? p.texts : [p.text]), p.stamps));
       if (r.pageProblem) r.problem = r.pageProblem;
       r.photoCheck = p.photoCheck; r.pages = p.texts.length;

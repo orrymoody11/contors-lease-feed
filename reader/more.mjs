@@ -103,3 +103,38 @@ export function parseMartinRanch(src, text, links, now = new Date()) {
   });
   return { leases, expected: rows.length && rows.every(r => /\d\s*Acre/i.test(r)) ? rows.length : null, seen: `${yr} list, ${rows.length} rows` };
 }
+
+// ---------- Listers that post leases only now and then ----------
+// These pages usually say that nothing is open. They were set aside in Nov 2026 for that reason, which meant
+// a newly posted lease would never have reached the feed. Now each page is read every run:
+//   - the page's own "none available" line is there  -> the source passes with no leases;
+//   - the line is gone (or the page changed)          -> the source FAILS, so the run is flagged and the
+//     listing layout can be added. Nothing is ever guessed from a layout the reader has not seen.
+export function parseNoneOpen(src, text, { page, none }) {
+  const L = norm(text);
+  if (!L.some(l => page.test(l))) return { leases: [], expected: null, seen: 'the lease page heading was not found' };
+  const says = L.find(l => none.test(l));
+  if (says) return { leases: [], expected: 0, seen: `page says: ${says.slice(0, 90)}` };
+  return { leases: [], expected: null, seen: 'the "none available" line is gone. Leases may be posted; add their layout to the reader' };
+}
+
+// ---------- Reynolds Forestry (Arkansas area) ----------
+// One table: County, State | Acres | Sec, Twn, Rng | Per acre | Total lease/yr | Overnight stay | Maps.
+// Every row between the header and the "per acre rate" sentence must read cleanly, or the source fails.
+export function parseReynolds(src, text) {
+  const raw = text.replace(/\r/g, '').split('\n').map(l => l.replace(/\u00a0/g, ' ').trim());
+  const h = raw.findIndex(l => /^County,\s*State\s+Acres\s+Sec/i.test(l));
+  const f = raw.findIndex((l, i) => i > h && /^Hunting lease per acre rate/i.test(l));
+  if (h < 0 || f < 0) return { leases: [], expected: null, seen: 'lease table not found' };
+  const rows = raw.slice(h + 1, f).filter(Boolean), leases = [];
+  for (const r of rows) {
+    const c = r.split('\t').map(x => x.trim());
+    const loc = (c[0] || '').match(/^(.+?),\s*([A-Za-z .]+)$/), acres = num(c[1]), total = /\$/.test(c[4] || '') ? num(c[4]) : null;
+    const st = loc ? stateCode(loc[2].replace(/\.$/, '')) : null;
+    if (c.length < 5 || !loc || !st || !acres) continue;
+    leases.push(lease(src, { unit: slug2(`${loc[1]}-${st}-${acres}-${c[2] || ''}`), name: null, county: cleanCounty(loc[1]), state: st, acres,
+      price: total, priceText: total ? `${c[4]} per year` : null, per: total ? 'year' : null,
+      note: total ? 'The lister says the price includes insurance.' : 'Price not posted; contact the lister.' }));
+  }
+  return { leases, expected: rows.length, seen: `${rows.length} table rows` };
+}

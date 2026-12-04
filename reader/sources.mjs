@@ -183,6 +183,7 @@ export function parseUsHunts(src, text, products, stateByHandle = {}) {
 export function check(r) {
   const bad = r.leases.filter(l => !l.acres && !l.auction || !l.state);
   r.ok = r.leases.length === r.expected && bad.length === 0 && (r.statedAvailable == null || r.statedAvailable === r.productsAvailable);
-  if (!r.ok) r.problem = `read ${r.leases.length}, page shows ${r.expected}` + (bad.length ? `; ${bad.length} missing acres/state: ${bad.map(b => b.id).join(', ')}` : '') + (r.statedAvailable != null && r.statedAvailable !== r.productsAvailable ? `; page says ${r.statedAvailable} available, product feed has ${r.productsAvailable}` : '');
+  if (!r.ok) r.problem = `read ${r.leases.length}, page shows ${r.expected}` + (bad.length ? `; ${bad.length} missing acres/state: ${bad.map(b => b.id).join(', ')}` : '') + (r.statedAvailable != null && r.statedAvailable !== r.productsAvailable ? `; page says ${r.statedAvailable} available, product feed has ${r.productsAvailable}` : '')
+    + (r.expected == null && r.seen ? `; ${r.seen}` : '');
   return r;
 }
