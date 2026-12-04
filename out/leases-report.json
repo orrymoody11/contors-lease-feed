@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-04T22:59:26.645Z",
- "ok": false,
+ "updated": "2026-12-04T23:21:08.592Z",
+ "ok": true,
  "issues": [
-  "bird: Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+  "bird: now shows no open leases"
  ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
