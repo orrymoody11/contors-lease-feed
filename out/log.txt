@@ -8,6 +8,8 @@ all new-reader tests passed
 page loader tests passed
 + node reader/test_combine.mjs
 all combine tests passed
++ node reader/test_public.mjs
+state lands, reynolds and none-open tests passed
 + echo 'tests exit=0'
 tests exit=0
 + command -v tesseract
@@ -29,10 +31,29 @@ No VM guests are running outdated hypervisor (qemu) binaries on this host.
 + tesseract --version
 + head -1
 tesseract 5.5.0
++ command -v pdftotext
++ sudo apt-get update -qq
++ sudo apt-get install -y -qq poppler-utils
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ pdftotext -v
++ head -1
+pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 2s
+added 2 packages, and audited 3 packages in 1s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -157,6 +178,41 @@ platform readers exit=0
  ],
  [
   "martinranch",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "reynolds",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "westervelt",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "steed",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "flytimber",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "alstate",
   true,
   0,
   0,
