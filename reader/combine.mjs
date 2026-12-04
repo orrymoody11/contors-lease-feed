@@ -82,8 +82,11 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
   const prev = prevIn && { ...prevIn, leases: (prevIn.leases || []).filter(l => !RETIRED.has(l.sourceId)), sources: (prevIn.sources || []).filter(s => !RETIRED.has(s.id)) };
   const nowIso = now.toISOString();
   const status = {};
-  for (const s of orbisReport?.sources || []) status[s.id] = { id: s.id, name: s.name, ok: !!s.ok && !orbisReport.fatal, count: s.count, problem: s.note || null };
-  for (const s of report7?.sources || []) status[s.id] = { id: s.id, name: s.name || null, ok: !!s.ok && !report7.fatal, count: s.count, problem: s.problem || null };
+  // one line each: a browser error spans several lines, and a multi-line issue broke the workflow's report step,
+  // which stopped the feed from being published whenever a source failed that way (Nov 29 and Dec 4, 2026)
+  const line = (t) => t ? String(t).replace(/=+ logs =+[\s\S]*$/, '').replace(/\s+/g, ' ').trim() || null : null;
+  for (const s of orbisReport?.sources || []) status[s.id] = { id: s.id, name: s.name, ok: !!s.ok && !orbisReport.fatal, count: s.count, problem: line(s.note) };
+  for (const s of report7?.sources || []) status[s.id] = { id: s.id, name: s.name || null, ok: !!s.ok && !report7.fatal, count: s.count, problem: line(s.problem) };
   const byName = Object.fromEntries((orbisReport?.sources || []).map(s => [s.name, s]));
   let fresh = [];
   for (const l of orbisFeed?.leases || []) { const s = byName[l.source]; if (s) fresh.push(fromOrbis(l, s)); }

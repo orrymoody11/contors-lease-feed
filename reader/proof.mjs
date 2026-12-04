@@ -14,6 +14,7 @@ const SOURCES = (process.env.SOURCES_JSON ? JSON.parse(process.env.SOURCES_JSON)
   { id: 'campbell', name: 'Campbell Global',              url: 'https://www.cglease.com/AvailableAreas/SearchProperties.aspx' },
 ]);
 
+export const NONE_OPEN = /There are no properties currently available/i;
 export const ACCESS = /\b(obtain|arrange|secure|provide|get)\b[^.\n]{0,40}\baccess\b|\bno (legal |deeded |road )?access\b|\baccess (is )?not (provided|available|included)\b/i;
 export function parseResults(text) {
   const out = [];
@@ -47,7 +48,15 @@ async function readOrbis(browser, src) {
       r.note = 'Search form not found. First text on page: ' + (await page.innerText('body')).slice(0, 300).replace(/\s+/g, ' ');
       return r;
     }
-    await Promise.all([page.waitForURL(/SearchResults/i, { timeout: 45000 }), btn.first().click()]);
+    // Pressing the button leads to the results page, or, when the lister has nothing open, the same page
+    // with "There are no properties currently available." That is a good read of zero leases, not a failure
+    // (Bird Forestry, Dec 2026: its last lease was taken, and the reader timed out waiting for a results page).
+    await btn.first().click();
+    const went = await new Promise((res) => { let n = 0; const done = (v) => { if (v) res(v); else if (++n === 2) res(null); };
+      page.waitForURL(/SearchResults/i, { timeout: 45000 }).then(() => 'results', () => null).then(done);
+      page.getByText(NONE_OPEN).first().waitFor({ timeout: 45000 }).then(() => 'none', () => null).then(done); });
+    if (went === 'none') { r.stated = 0; r.complete = true; r.ok = true; r.note = 'The site says no properties are currently available.'; return r; }
+    if (!went) throw new Error('no results page and no "none available" message within 45 seconds');
     await page.waitForLoadState('domcontentloaded');
     const seen = new Set();
     for (let p = 0; p < 30; p++) {

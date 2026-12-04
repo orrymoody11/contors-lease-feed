@@ -74,6 +74,16 @@ assert.equal(c3.feed.count, 0);
 c3 = combine({ feed7: { leases: open14.slice(0, 3) }, report7: { sources: [row('alstate', true, 3)] }, prev: c.feed, now: new Date('2026-10-12T12:00:00Z') });
 assert.equal(c3.report.ok, false); assert.match(c3.report.issues.join(), /alstate: count fell from 14 to 3/); assert.equal(c3.feed.count, 14);
 
+// --- a browser error that spans several lines becomes one line, so the workflow can always publish and report it
+c3 = combine({ orbisFeed: { leases: [] }, orbisReport: { sources: [{ id: 'bird', name: 'Bird Forestry', ok: false, count: 0, note: 'Error: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until "load"\n============================================================' }] },
+  feed7: { leases: [] }, report7: { sources: [row('forecon', false, 0, 'Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating')] }, now: new Date('2026-12-04T20:00:00Z') });
+assert.deepEqual(c3.report.issues, ['bird: Error: page.waitForURL: Timeout 45000ms exceeded.', 'forecon: Error: page.goto: Timeout 45000ms exceeded. Call log: - navigating']);
+assert.ok(!/\n/.test(c3.report.issues.join('; ')) && !/\n/.test(JSON.stringify(c3.feed.sources.map(x => x.problem)).replace(/\\n/g, '\n')));
+// a platform lister that says it has nothing open is a good read of zero: its old lease leaves the feed
+c3 = combine({ orbisFeed: { leases: [] }, orbisReport: { sources: [{ id: 'bird', name: 'Bird Forestry', ok: true, count: 0, note: 'The site says no properties are currently available.' }] },
+  prev: { leases: [{ id: 'bird:167', sourceId: 'bird', state: 'LA', lastSeen: '2026-12-04T11:47:32.009Z' }], sources: [{ id: 'bird', name: 'Bird Forestry', count: 1 }] }, now: new Date('2026-12-04T23:00:00Z') });
+assert.equal(c3.feed.count, 0); assert.equal(c3.report.ok, true); assert.deepEqual(c3.report.issues, ['bird: now shows no open leases']);
+
 // --- listers with nothing open right now
 const W = { page: /^Available Leases$/i, none: /^No Available Leases\.?$/i };
 r = S.check(M.parseNoneOpen(src('westervelt', 'W'), 'About\nHunting Leases\nAvailable Leases\nNo Available Leases.\nInterested in our available leases? Fill out the form below.', W));
