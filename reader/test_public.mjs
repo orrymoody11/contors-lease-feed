@@ -105,4 +105,30 @@ r = S.check(M.parseReynolds(RY, RH + 'Placeholder, AR\t120\t12, 17S, 15W\t$8.50\
 assert.equal(r.ok, true, r.problem); assert.deepEqual(r.leases.map(l => [l.county, l.state, l.acres, l.price, l.per]), [['Placeholder', 'AR', 120, 1020, 'year'], ['Other Place', 'LA', 80.5, 724.5, 'year']]);
 r = S.check(M.parseReynolds(RY, RH + 'Placeholder, AR\t120\t12, 17S, 15W\t$8.50\t$1,020.00\tYes\tMap\nA row in some other shape' + RF)); assert.equal(r.ok, false); assert.match(r.problem, /read 1, page shows 2/);
 r = S.check(M.parseReynolds(RY, 'Site under construction')); assert.equal(r.ok, false); assert.match(r.problem, /lease table not found/);
+// --- RoyOMartin: the table as it stands today (one tract, price by phone), then a priced bow-only row
+const ROM = 'Hunting Lease\nParish\nVernon\n-----Any----- \nSearch\nAvailable Hunting Leases\nTracts \nTract\tAcres\tTotal Cost\n(Includes Insurance)\tBow Only\tParish\tAction\tLease Now\n';
+const RM = src('royomartin', 'RoyOMartin');
+r = S.check(M.parseRoyOMartin(RM, ROM + '11720\t39\tCall for Details\tNo\tVernon\t\t')); assert.equal(r.ok, true, r.problem);
+assert.deepEqual(r.leases.map(l => [l.id, l.acres, l.county, l.state, l.price, l.note]), [['royomartin:11720', 39, 'Vernon', 'LA', null, 'Price not posted; contact the lister.']]);
+r = S.check(M.parseRoyOMartin(RM, ROM + '11720\t39\tCall for Details\tNo\tVernon\t\t\n20455\t212.5\t$2,340.00\tYes\tSt. Landry\t\t')); assert.equal(r.ok, true, r.problem);
+assert.deepEqual([r.leases[1].acres, r.leases[1].price, r.leases[1].county, r.leases[1].note], [212.5, 2340, 'St. Landry', 'The total cost includes insurance. Bow hunting only.']);
+r = S.check(M.parseRoyOMartin(RM, ROM)); assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 0);            // table shown, no tracts
+r = S.check(M.parseRoyOMartin(RM, ROM + 'something\telse')); assert.equal(r.ok, false); assert.match(r.problem, /read 0, page shows 1/);
+r = S.check(M.parseRoyOMartin(RM, 'loading...')); assert.equal(r.ok, false); assert.match(r.problem, /table not found/);
+c3 = combine({ feed7: { leases: S.check(M.parseRoyOMartin(RM, ROM + '11720\t39\tCall for Details\tNo\tVernon\t\t')).leases }, report7: { sources: [row('royomartin', true, 1)] }, now: new Date('2026-12-04T23:00:00Z') });
+assert.deepEqual([c3.feed.leases[0].county, c3.feed.leases[0].kind, c3.feed.leases[0].per, c3.feed.leases[0].price], ['Vernon Parish', 'timber', null, null]);
+
+// --- Four Rivers: the empty table as it stands today, then stand-in rows (none were posted when this was written)
+const FH = 'HOME\nOUR LAND\nAvailable Leases\nTract Name\nAcres\nRate\nCounty\nState\nGeneral Info\nLink to map\n';
+const FR = src('fourrivers', 'Four Rivers Land & Timber');
+r = S.check(M.parseFourRivers(FR, FH + 'NO AVAILABLE LEASES\n---\n----\n----\n----\n---\nLink to map\n\nCHECK BACK LATER\n---\n---\n---\n---\n---\nLink to map\n\nAll Rights Reserved.')); assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 0);
+r = S.check(M.parseFourRivers(FR, FH + 'Placeholder Tract\n1,250\n$9.50\nTaylor\nFL\nPlaceholder info.\nLink to map\nOther Tract\n640\n$11\nClinch\nGeorgia\nLink to map\nAll Rights Reserved.')); assert.equal(r.ok, true, r.problem);
+assert.deepEqual(r.leases.map(l => [l.name, l.acres, l.county, l.state, l.price]), [['Placeholder Tract', 1250, 'Taylor', 'FL', null], ['Other Tract', 640, 'Clinch', 'GA', null]]); assert.match(r.leases[0].note, /Rate listed: \$9\.50/);
+r = S.check(M.parseFourRivers(FR, FH + 'Placeholder Tract\nabout a thousand\n$9.50\nTaylor\nFL\nLink to map\nAll Rights Reserved.')); assert.equal(r.ok, false); assert.match(r.problem, /read 0, page shows 1/);
+r = S.check(M.parseFourRivers(FR, FH + 'All Rights Reserved.')); assert.equal(r.ok, false); assert.match(r.problem, /no rows at all/);
+r = S.check(M.parseFourRivers(FR, 'Not found')); assert.equal(r.ok, false);
+// --- Maryland lottery and RMS: nothing open today
+r = S.check(M.parseNoneOpen(src('mdcfl', 'M'), 'Chesapeake Forest Lands\nChesapeake Forest 2026 Hunting Tract Lottery\nThank you for your interest. Unfortunately, no tracts are available in the lottery for 2026.\nPlease check back in August 2027.', { page: /Hunting Tract Lottery/i, none: /no tracts are available in the lottery/i })); assert.equal(r.ok, true, r.problem);
+r = S.check(M.parseNoneOpen(src('mdcfl', 'M'), 'Chesapeake Forest Lands\nChesapeake Forest 2027 Hunting Tract Lottery\nThe following tracts are in this year\'s lottery.', { page: /Hunting Tract Lottery/i, none: /no tracts are available in the lottery/i })); assert.equal(r.ok, false);
+r = S.check(M.parseNoneOpen(src('rms', 'R'), 'HUNTING & RECREATION\nState\nCounty\nHunting tracts coming soon\nSEARCH OUR LAND SALES', { page: /^HUNTING & RECREATION$/i, none: /^Hunting tracts coming soon\.?$/i })); assert.equal(r.ok, true, r.problem);
 console.log('state lands, reynolds and none-open tests passed');

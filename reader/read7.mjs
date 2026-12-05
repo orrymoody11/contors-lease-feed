@@ -23,6 +23,11 @@ const SOURCES = [
   { id: 'westervelt', name: 'Westervelt Wildlife Services', url: 'https://westerveltwildlife.com/hunting-leases/available-leases/', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^Available Leases$/i, none: /^No Available Leases\.?$/i }) },
   { id: 'steed', name: 'Steed Timber', url: 'https://www.steedtimber.com/hunting.html', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /tracts available for hunting lease/i, none: /^No Tracts available\.?$/i }) },
   { id: 'flytimber', name: 'Fly Timber', url: 'https://www.flytimber.com/buy-sell-or-lease-land/', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^LAND FOR LEASE$/i, none: /all lease options are full/i }) },
+  { id: 'rms', name: 'Resource Management Service', url: 'https://landsales.resourcemgt.com/hunting-recreation/search', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^HUNTING & RECREATION$/i, none: /^Hunting tracts coming soon\.?$/i }) },
+  { id: 'royomartin', name: 'RoyOMartin', url: 'https://gis.royomartin.com/huntlease/', parse: (s, p) => M.parseRoyOMartin(s, p.text) },
+  { id: 'fourrivers', name: 'Four Rivers Land & Timber', url: 'https://fourriversltc.com/available-leases/', parse: (s, p) => M.parseFourRivers(s, p.text) },
+  // Maryland Chesapeake Forest: hunt-club tracts go out by a lottery each August; none were offered for 2026
+  { id: 'mdcfl', name: 'Maryland Chesapeake Forest Lands', url: 'https://dnr.maryland.gov/forests/Pages/publiclands/CFL/Hunting-Tract-Lottery.aspx', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /Hunting Tract Lottery/i, none: /no tracts are available in the lottery/i }) },
   // Alabama State Lands: sealed-bid rounds; the tract list and deadline are in the round's bid notice (PDF)
   { id: 'alstate', name: 'Alabama State Lands Division', url: 'https://www.outdooralabama.com/public-notices/hunting-leases', prepare: (p, ctx) => A.loadNotice(p, (u) => grab(ctx, u, true)), parse: (s, p) => A.parseAlState(s, p.notice) },
   { id: 'ushunts', name: 'US Hunts', url: 'https://ushunts.com/collections/available-leases', parse: (s, p) => S.parseUsHunts(s, p.text, p.products, p.states) },

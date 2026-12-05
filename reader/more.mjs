@@ -138,3 +138,45 @@ export function parseReynolds(src, text) {
   }
   return { leases, expected: rows.length, seen: `${rows.length} table rows` };
 }
+
+// ---------- RoyOMartin (Louisiana) ----------
+// The "Available Hunting Leases" table on the company's map page: Tract | Acres | Total Cost (Includes Insurance) |
+// Bow Only | Parish. One line per tract, cells separated by tabs. Every table line must read cleanly.
+export function parseRoyOMartin(src, text) {
+  const raw = text.replace(/\r/g, '').split('\n');
+  const h = raw.findIndex(l => /^\(Includes Insurance\)\s+Bow Only\s+Parish/i.test(l.trim()));
+  if (h < 0 || !/Available Hunting Leases/i.test(text)) return { leases: [], expected: null, seen: 'available-lease table not found' };
+  const rows = []; for (let i = h + 1; i < raw.length && raw[i].includes('\t'); i++) rows.push(raw[i]);
+  const leases = [];
+  for (const r of rows) {
+    const c = r.split('\t').map(x => x.replace(/\u00a0/g, ' ').trim());
+    const acres = num(c[1]), cost = /\$/.test(c[2] || '') ? num(c[2]) : null;
+    if (!/^[\w-]+$/.test(c[0] || '') || !acres || !/^[A-Za-z .'-]+$/.test(c[4] || '') || !/^(yes|no)$/i.test(c[3] || '')) continue;
+    leases.push(lease(src, { unit: c[0], name: `Tract ${c[0]}`, state: 'LA', county: cleanCounty(c[4]), acres, price: cost, priceText: cost ? `${c[2]} total, insurance included` : null,
+      note: [cost ? 'The total cost includes insurance.' : 'Price not posted; contact the lister.', /^yes$/i.test(c[3]) ? 'Bow hunting only.' : null].filter(Boolean).join(' ') }));
+  }
+  return { leases, expected: rows.length, seen: `${rows.length} table rows` };
+}
+
+// ---------- Four Rivers Land & Timber (Florida and Georgia) ----------
+// "Available Leases" table: Tract Name | Acres | Rate | County | State | General Info | Link to map, one cell per line,
+// each row ending with "Link to map". With nothing open the table holds "NO AVAILABLE LEASES" / "CHECK BACK LATER" rows.
+// The lister does not say what the rate covers, so it is quoted, never turned into a yearly price.
+export function parseFourRivers(src, text) {
+  const L = norm(text);
+  const h = L.findIndex((l, i) => /^Tract Name$/i.test(l) && /^Acres$/i.test(L[i + 1] || '') && /^Rate$/i.test(L[i + 2] || '') && /^County$/i.test(L[i + 3] || '') && /^State$/i.test(L[i + 4] || ''));
+  const m = h < 0 ? -1 : L.findIndex((l, i) => i > h && /^Link to map$/i.test(l));
+  if (h < 0 || m < 0) return { leases: [], expected: null, seen: 'available-lease table not found' };
+  const rows = []; let cur = [];
+  for (let i = m + 1; i < L.length; i++) { if (/^Link to map$/i.test(L[i])) { rows.push(cur); cur = []; } else cur.push(L[i]); }
+  const blank = (r) => /NO AVAILABLE LEASES|CHECK BACK LATER/i.test(r[0] || '') && r.slice(1).every(c => /^-+$/.test(c));
+  const real = rows.filter(r => !blank(r)), leases = [];
+  for (const r of real) {
+    const acres = num(r[1]), st = stateCode(r[4]);
+    if (r.length < 5 || !/^[\d,.]+$/.test(r[1] || '') || !acres || !st || !/^[A-Za-z .'-]+$/.test(r[3] || '')) continue;
+    leases.push(lease(src, { unit: slug2(`${r[0]}-${r[3]}-${acres}`), name: r[0], acres, county: cleanCounty(r[3]), state: st,
+      note: /\d/.test(r[2] || '') ? `Rate listed: ${r[2]}. Ask the lister what it covers.` : 'Price not posted; contact the lister.' }));
+  }
+  if (!rows.length) return { leases: [], expected: null, seen: 'the lease table has no rows at all' };
+  return { leases, expected: real.length, seen: `${rows.length} table rows, ${rows.length - real.length} of them "no leases" placeholders` };
+}
