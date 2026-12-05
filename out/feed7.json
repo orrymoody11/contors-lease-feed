@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T23:21:08.543Z",
+ "updated": "2026-12-05T00:33:28.602Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -1035,6 +1035,26 @@
    "state": "MO",
    "county": "Holt",
    "acres": 73,
+   "price": null,
+   "priceText": null,
+   "per": null,
+   "term": null,
+   "posted": null,
+   "auction": null,
+   "lat": null,
+   "lng": null,
+   "note": "Price not posted; contact the lister.",
+   "place": null
+  },
+  {
+   "id": "royomartin:11720",
+   "source": "RoyOMartin",
+   "sourceId": "royomartin",
+   "url": "https://gis.royomartin.com/huntlease/",
+   "name": "Tract 11720",
+   "state": "LA",
+   "county": "Vernon",
+   "acres": 39,
    "price": null,
    "priceText": null,
    "per": null,

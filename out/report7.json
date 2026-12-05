@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-04T23:14:18.948Z",
- "finished": "2026-12-04T23:21:08.543Z",
+ "started": "2026-12-05T00:25:26.982Z",
+ "finished": "2026-12-05T00:33:28.602Z",
  "sources": [
   {
    "id": "forecon",
@@ -235,6 +235,66 @@
    "pages": 1,
    "photoCheck": "1 pictures read, 0 stamped",
    "pageTitle": "Buy/Sell/Lease Land - Fly Timber"
+  },
+  {
+   "id": "rms",
+   "name": "Resource Management Service",
+   "ok": true,
+   "http": 200,
+   "count": 0,
+   "expected": 0,
+   "problem": null,
+   "skipped": [],
+   "attempts": 1,
+   "seen": "page says: Hunting tracts coming soon",
+   "pages": 1,
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "Hunting Land | Resource Management Service"
+  },
+  {
+   "id": "royomartin",
+   "name": "RoyOMartin",
+   "ok": true,
+   "http": 200,
+   "count": 1,
+   "expected": 1,
+   "problem": null,
+   "skipped": [],
+   "attempts": 1,
+   "seen": "1 table rows",
+   "pages": 1,
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "Available Hunting Leases"
+  },
+  {
+   "id": "fourrivers",
+   "name": "Four Rivers Land & Timber",
+   "ok": true,
+   "http": 200,
+   "count": 0,
+   "expected": 0,
+   "problem": null,
+   "skipped": [],
+   "attempts": 1,
+   "seen": "2 table rows, 2 of them \"no leases\" placeholders",
+   "pages": 1,
+   "photoCheck": "2 pictures read, 0 stamped",
+   "pageTitle": "Available Leases - Four Rivers"
+  },
+  {
+   "id": "mdcfl",
+   "name": "Maryland Chesapeake Forest Lands",
+   "ok": true,
+   "http": 200,
+   "count": 0,
+   "expected": 0,
+   "problem": null,
+   "skipped": [],
+   "attempts": 1,
+   "seen": "page says: Thank you for your interest in the Chesapeake Forest Hunting Tract Lottery. Unfortunately,",
+   "pages": 1,
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "Hunting Tract Lottery"
   },
   {
    "id": "alstate",

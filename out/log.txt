@@ -212,6 +212,34 @@ platform readers exit=0
   ""
  ],
  [
+  "rms",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "royomartin",
+  true,
+  1,
+  1,
+  ""
+ ],
+ [
+  "fourrivers",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "mdcfl",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
   "alstate",
   true,
   0,
@@ -230,12 +258,10 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 121,
+ "count": 122,
  "states": 18,
  "ok": true,
- "issues": [
-  "bird: now shows no open leases"
- ]
+ "issues": []
 }
 + echo 'combine exit=0'
 combine exit=0
