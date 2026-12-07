@@ -164,10 +164,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  true,
-  5,
-  5,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
  ],
  [
   "redrock",
@@ -178,10 +178,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "read 0, page shows null; section markers not found"
  ],
  [
   "reynolds",
@@ -260,8 +260,11 @@ other readers exit=0
 {
  "count": 122,
  "states": 18,
- "ok": true,
- "issues": []
+ "ok": false,
+ "issues": [
+  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+  "martinranch: read 0, page shows null; section markers not found"
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0

@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-06T19:30:24.173Z",
- "finished": "2026-12-06T19:37:36.760Z",
+ "started": "2026-12-07T04:34:44.088Z",
+ "finished": "2026-12-07T04:41:11.024Z",
  "sources": [
   {
    "id": "forecon",
@@ -132,17 +132,17 @@
   {
    "id": "bluesky",
    "name": "Blue Sky Real Estate",
-   "ok": true,
+   "ok": false,
    "http": 200,
-   "count": 5,
-   "expected": 5,
-   "problem": null,
+   "count": 0,
+   "expected": null,
+   "problem": "read 0, page shows null; 51 chars, 0 listings, 0 listing links",
    "skipped": [],
-   "attempts": 1,
-   "seen": "18999 chars, 43 listings, 43 listing links",
+   "attempts": 2,
+   "seen": "51 chars, 0 listings, 0 listing links",
    "pages": 1,
-   "photoCheck": "120 pictures read, 0 stamped",
-   "pageTitle": "HUNTING PROPERTIES FOR LEASE IN PENNSYLVANIA WILDS – Blue Sky Real Estate"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "redrock",
@@ -162,19 +162,17 @@
   {
    "id": "martinranch",
    "name": "Martin Ranch Management",
-   "ok": true,
+   "ok": false,
    "http": 200,
    "count": 0,
-   "expected": 0,
-   "problem": null,
-   "skipped": [
-    "martinranch:rocksprings-1-351-acre-hunting-lease (picture marked SOLD)"
-   ],
-   "attempts": 1,
-   "seen": "2026 list, 1 rows",
+   "expected": null,
+   "problem": "read 0, page shows null; section markers not found",
+   "skipped": [],
+   "attempts": 2,
+   "seen": "section markers not found",
    "pages": 1,
-   "photoCheck": "1 pictures read, 1 stamped",
-   "pageTitle": "Martin Ranch Hunting Leases"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "reynolds",
