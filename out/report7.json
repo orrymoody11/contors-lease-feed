@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-08T00:46:21.710Z",
- "finished": "2026-12-08T00:54:07.289Z",
+ "started": "2026-12-08T08:33:50.450Z",
+ "finished": "2026-12-08T08:43:07.181Z",
  "sources": [
   {
    "id": "forecon",
@@ -23,8 +23,8 @@
    "name": "Bull Creek Leasing",
    "ok": true,
    "http": 200,
-   "count": 5,
-   "expected": 5,
+   "count": 6,
+   "expected": 6,
    "problem": null,
    "skipped": [
     "2 Primitive Lots on Caddo Lake"
@@ -32,7 +32,7 @@
    "attempts": 1,
    "seen": null,
    "pages": 1,
-   "photoCheck": "7 pictures read, 0 stamped",
+   "photoCheck": "8 pictures read, 0 stamped",
    "pageTitle": "Bull Creek Leasing - AVAILABLE LEASES"
   },
   {
@@ -224,17 +224,15 @@
   {
    "id": "flytimber",
    "name": "Fly Timber",
-   "ok": true,
-   "http": 200,
+   "ok": false,
    "count": 0,
-   "expected": 0,
-   "problem": null,
+   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.flytimber.com/buy-sell-or-lease-land/\", waiting until \"domcontentloaded\"\n",
    "skipped": [],
-   "attempts": 1,
-   "seen": "page says: At this time, all lease options are full. You may put in a request for land lease by conta",
-   "pages": 1,
-   "photoCheck": "1 pictures read, 0 stamped",
-   "pageTitle": "Buy/Sell/Lease Land - Fly Timber"
+   "attempts": 2,
+   "seen": null,
+   "pages": null,
+   "photoCheck": null,
+   "pageTitle": null
   },
   {
    "id": "rms",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T00:54:07.289Z",
+ "updated": "2026-12-08T08:43:07.181Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -135,6 +135,25 @@
    "note": null
   },
   {
+   "id": "bullcreek:47-acres-near-mcleod",
+   "source": "Bull Creek Leasing",
+   "sourceId": "bullcreek",
+   "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
+   "name": "47 acres near McLeod",
+   "state": "TX",
+   "county": "Cass",
+   "acres": 47,
+   "price": 1600,
+   "priceText": "$1600 per year",
+   "per": "year",
+   "term": "1 year from signing",
+   "posted": null,
+   "auction": null,
+   "lat": 32.7219614,
+   "lng": -94.0866569,
+   "note": null
+  },
+  {
    "id": "bullcreek:80-acres-in-hempstead-county",
    "source": "Bull Creek Leasing",
    "sourceId": "bullcreek",
@@ -181,14 +200,14 @@
    "state": "LA",
    "county": "Caddo",
    "acres": 200,
-   "price": 6000,
-   "priceText": "$6000 per year",
+   "price": 4800,
+   "priceText": "$4800 per year",
    "per": "year",
    "term": "1 year from signing",
    "posted": null,
    "auction": null,
-   "lat": 33.00796,
-   "lng": -93.96954,
+   "lat": 32.99301,
+   "lng": -93.97251,
    "note": "2 tracts of 40 and 160 acres; can be leased separately."
   },
   {

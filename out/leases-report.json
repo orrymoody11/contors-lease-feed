@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-08T00:54:07.339Z",
- "ok": true,
+ "updated": "2026-12-08T08:43:07.225Z",
+ "ok": false,
  "issues": [
-  "royomartin: now shows no open leases"
+  "flytimber: Error: page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://www.flytimber.com/buy-sell-or-lease-land/\", waiting until \"domcontentloaded\""
  ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",

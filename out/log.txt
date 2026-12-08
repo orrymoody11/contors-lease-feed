@@ -53,7 +53,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 2s
+added 2 packages, and audited 3 packages in 1s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -123,8 +123,8 @@ platform readers exit=0
  [
   "bullcreek",
   true,
-  5,
-  5,
+  6,
+  6,
   ""
  ],
  [
@@ -206,10 +206,10 @@ platform readers exit=0
  ],
  [
   "flytimber",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.flytimber.com/buy-sell-or-lease-land/\", waiting until \"domcontentloaded\"\n"
  ],
  [
   "rms",
@@ -258,11 +258,11 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 122,
+ "count": 123,
  "states": 18,
- "ok": true,
+ "ok": false,
  "issues": [
-  "royomartin: now shows no open leases"
+  "flytimber: Error: page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://www.flytimber.com/buy-sell-or-lease-land/\", waiting until \"domcontentloaded\""
  ]
 }
 + echo 'combine exit=0'
