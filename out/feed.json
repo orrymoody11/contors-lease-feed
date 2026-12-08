@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:33:50.114Z",
+ "updated": "2026-12-08T22:38:13.908Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -561,11 +561,11 @@
   },
   {
    "source": "Campbell Global",
-   "unit": "SP-11104",
-   "acres": "40",
-   "place": "Allen, LA",
+   "unit": "SP-11201",
+   "acres": "735",
+   "place": "Vernon, LA",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$340.03",
+   "price": "$6,565.87",
    "ownAccess": false
   },
   {
@@ -584,6 +584,15 @@
    "place": "Tuscaloosa, AL",
    "term": "7/1/2026 to 6/30/2027",
    "price": "$301.36",
+   "ownAccess": false
+  },
+  {
+   "source": "Campbell Global",
+   "unit": "SP-11104",
+   "acres": "40",
+   "place": "Allen, LA",
+   "term": "7/1/2026 to 6/30/2027",
+   "price": "$340.03",
    "ownAccess": false
   }
  ]

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T08:43:07.181Z",
+ "updated": "2026-12-08T22:45:32.009Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -475,26 +475,6 @@
    "acres": 148.35,
    "price": 999.87,
    "priceText": "$999.87",
-   "per": null,
-   "term": null,
-   "posted": null,
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": null,
-   "place": null
-  },
-  {
-   "id": "afm:61396",
-   "source": "American Forest Management",
-   "sourceId": "afm",
-   "url": "https://afmhuntportal.com/huntersportal",
-   "name": "Property 61396",
-   "state": "LA",
-   "county": "Beauregard",
-   "acres": 268.45,
-   "price": 1809.35,
-   "priceText": "$1,809.35",
    "per": null,
    "term": null,
    "posted": null,

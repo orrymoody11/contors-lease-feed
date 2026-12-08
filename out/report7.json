@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-08T08:33:50.450Z",
- "finished": "2026-12-08T08:43:07.181Z",
+ "started": "2026-12-08T22:38:14.232Z",
+ "finished": "2026-12-08T22:45:32.009Z",
  "sources": [
   {
    "id": "forecon",
@@ -114,8 +114,8 @@
    "name": "American Forest Management",
    "ok": true,
    "http": 200,
-   "count": 31,
-   "expected": 31,
+   "count": 30,
+   "expected": 30,
    "problem": null,
    "skipped": [
     "59485 (Hunt Permit - Drive-in)",
@@ -224,15 +224,17 @@
   {
    "id": "flytimber",
    "name": "Fly Timber",
-   "ok": false,
+   "ok": true,
+   "http": 200,
    "count": 0,
-   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.flytimber.com/buy-sell-or-lease-land/\", waiting until \"domcontentloaded\"\n",
+   "expected": 0,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": null,
-   "pages": null,
-   "photoCheck": null,
-   "pageTitle": null
+   "attempts": 1,
+   "seen": "page says: At this time, all lease options are full. You may put in a request for land lease by conta",
+   "pages": 1,
+   "photoCheck": "1 pictures read, 0 stamped",
+   "pageTitle": "Buy/Sell/Lease Land - Fly Timber"
   },
   {
    "id": "rms",
