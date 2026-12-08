@@ -53,7 +53,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 2s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -137,8 +137,8 @@ platform readers exit=0
  [
   "larson",
   true,
-  1,
-  1,
+  2,
+  2,
   ""
  ],
  [
@@ -164,10 +164,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  false,
-  0,
-  null,
-  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
+  true,
+  5,
+  5,
+  ""
  ],
  [
   "redrock",
@@ -178,10 +178,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  false,
+  true,
   0,
-  null,
-  "read 0, page shows null; section markers not found"
+  0,
+  ""
  ],
  [
   "reynolds",
@@ -221,8 +221,8 @@ platform readers exit=0
  [
   "royomartin",
   true,
-  1,
-  1,
+  0,
+  0,
   ""
  ],
  [
@@ -260,10 +260,9 @@ other readers exit=0
 {
  "count": 122,
  "states": 18,
- "ok": false,
+ "ok": true,
  "issues": [
-  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
-  "martinranch: read 0, page shows null; section markers not found"
+  "royomartin: now shows no open leases"
  ]
 }
 + echo 'combine exit=0'

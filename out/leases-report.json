@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-07T04:41:11.058Z",
- "ok": false,
+ "updated": "2026-12-08T00:54:07.339Z",
+ "ok": true,
  "issues": [
-  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
-  "martinranch: read 0, page shows null; section markers not found"
+  "royomartin: now shows no open leases"
  ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",
-  "afm:60646 (9.22 acres)"
+  "afm:60646 (9.22 acres)",
+  "bluesky:9-acre-warsaw-township-jefferson-county-pa (9 acres)"
  ],
  "droppedCopies": [
   "afoa:9-2-2026-tishomingo-80 (same as Growing Assets)"
