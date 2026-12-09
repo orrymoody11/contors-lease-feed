@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T22:45:32.009Z",
+ "updated": "2026-12-09T08:03:52.091Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -149,8 +149,8 @@
    "term": "1 year from signing",
    "posted": null,
    "auction": null,
-   "lat": 32.7219614,
-   "lng": -94.0866569,
+   "lat": 32.91092,
+   "lng": -94.11246,
    "note": null
   },
   {
