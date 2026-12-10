@@ -143,10 +143,10 @@ platform readers exit=0
  ],
  [
   "nebraska",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://belf.nebraska.gov/recleases.html\", waiting until \"domcontentloaded\"\n"
  ],
  [
   "growingassets",
@@ -164,10 +164,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  true,
-  5,
-  5,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
  ],
  [
   "redrock",
@@ -178,10 +178,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "read 0, page shows null; section markers not found"
  ],
  [
   "reynolds",
@@ -234,10 +234,10 @@ platform readers exit=0
  ],
  [
   "mdcfl",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "read 0, page shows null; the lease page heading was not found"
  ],
  [
   "alstate",
@@ -260,8 +260,13 @@ other readers exit=0
 {
  "count": 123,
  "states": 18,
- "ok": true,
- "issues": []
+ "ok": false,
+ "issues": [
+  "nebraska: Error: page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://belf.nebraska.gov/recleases.html\", waiting until \"domcontentloaded\"",
+  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+  "martinranch: read 0, page shows null; section markers not found",
+  "mdcfl: read 0, page shows null; the lease page heading was not found"
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0
