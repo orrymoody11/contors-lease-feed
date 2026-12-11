@@ -101,9 +101,13 @@ export function parseLarson(src, text, links) {
     const pr = L.slice(i + 1, i + 4).find(l => /^\$[\d,]/.test(l)) || null;
     const acres = num(a[1]);
     const link = links.map(l => l.href).find(h => /\/properties\/[^/]+\/?$/.test(h) && h.includes(`${String(acres).replace('.', '-')}-acres`));
+    // Larson posts either the whole year's rent ("$431.46 including insurance") or a rate per acre
+    // ("$10.16/Acre including insurance"). A per-acre rate is turned into the year's rent for the tract.
+    const amt = pr ? num(pr.match(/\$[\d,.]+/)[0]) : null;
+    const perAcre = pr && /\/\s*acre/i.test(pr);
     leases.push(lease(src, { unit: link ? link.split('/properties/')[1].replace(/\/$/, '') : slug(L[i - 2] || ''), name: L[i - 2] || null,
       acres, county: loc ? cleanCounty(loc[1]) : null, state: loc ? stateCode(loc[2]) : null, url: link,
-      price: pr ? num(pr.match(/\$[\d,.]+/)[0]) : null, priceText: pr, per: 'year', term }));
+      price: perAcre && amt != null && acres ? Math.round(amt * acres * 100) / 100 : amt, priceText: pr, per: 'year', term }));
   }
   const expected = new Set(links.map(l => l.href).filter(h => /larsonmcgowin\.com\/properties\/[^/]+\/?$/.test(h) && !/news|safety/i.test(h))).size;
   return { leases, expected };

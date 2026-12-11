@@ -32,6 +32,8 @@ r = S.check(S.parseLarson(src('larson', 'Larson & McGowin', 'u'), F('larson.txt'
 assert.equal(r.ok, true, r.problem); x = r.leases[0];
 assert.deepEqual([x.acres, x.county, x.state, x.price, x.term], [51, 'Greene', 'NC', 431.46, 'July 1, 2026 thru June 30, 2027']);
 assert.match(x.url, /51-acres-in-greene-county/);
+x = by(r, l => l.state === 'AL'); // posted as a per-acre rate: the year's rent is rate x acres
+assert.deepEqual([x.acres, x.county, x.price, x.per, x.priceText], [546.03, 'Bibb', 5547.66, 'year', '$10.16/Acre including insurance']);
 
 r = S.check(S.parseNebraska(src('nebraska', 'Nebraska BELF', 'u'), F('nebraska.txt'), links('nebraska.links.txt'), new Date('2026-11-25T20:00:00Z')));
 assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 1); assert.equal(r.skipped.length, 4);
