@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:53:09.645Z",
+ "updated": "2026-12-11T05:48:43.981Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -276,7 +276,7 @@
    "state": "AL",
    "county": "Bibb",
    "acres": 546.03,
-   "price": 10.16,
+   "price": 5547.66,
    "priceText": "$10.16/Acre including insurance",
    "per": "year",
    "term": "May 1, 2026 thru April 30, 2027",
