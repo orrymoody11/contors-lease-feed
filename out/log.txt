@@ -62,8 +62,8 @@ found 0 vulnerabilities
  [
   "premier",
   true,
-  26,
-  26,
+  25,
+  25,
   ""
  ],
  [
@@ -258,7 +258,7 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 123,
+ "count": 122,
  "states": 18,
  "ok": false,
  "issues": [

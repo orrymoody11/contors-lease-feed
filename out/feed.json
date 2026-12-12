@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T12:19:09.347Z",
+ "updated": "2026-12-12T04:30:03.142Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -8,24 +8,6 @@
    "place": "Perquimans County, NC",
    "term": "7/1/2026 to 6/30/2027",
    "price": "$531.76",
-   "ownAccess": false
-  },
-  {
-   "source": "Premier Hunting Leases",
-   "unit": "401100901",
-   "acres": "51.00",
-   "place": "Decatur County, TN",
-   "term": "7/1/2026 to 6/30/2027",
-   "price": "$546.21",
-   "ownAccess": false
-  },
-  {
-   "source": "Premier Hunting Leases",
-   "unit": "122401101",
-   "acres": "157.00",
-   "place": "Grant County, AR",
-   "term": "7/1/2026 to 6/30/2027",
-   "price": "$1,873.01",
    "ownAccess": false
   },
   {
@@ -39,11 +21,11 @@
   },
   {
    "source": "Premier Hunting Leases",
-   "unit": "128754501",
-   "acres": "390.00",
-   "place": "Hardin County, TN",
+   "unit": "122401101",
+   "acres": "157.00",
+   "place": "Grant County, AR",
    "term": "7/1/2026 to 6/30/2027",
-   "price": "$2,581.80",
+   "price": "$1,873.01",
    "ownAccess": false
   },
   {
@@ -233,6 +215,15 @@
    "place": "Delaware County, NY",
    "term": "7/1/2026 to 6/30/2027",
    "price": "$1,512.00",
+   "ownAccess": false
+  },
+  {
+   "source": "Premier Hunting Leases",
+   "unit": "401100901",
+   "acres": "51.00",
+   "place": "Decatur County, TN",
+   "term": "7/1/2026 to 6/30/2027",
+   "price": "$546.21",
    "ownAccess": false
   },
   {

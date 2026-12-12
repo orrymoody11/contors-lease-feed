@@ -1,19 +1,19 @@
 {
  "fatal": null,
- "started": "2026-12-11T12:18:38.997Z",
- "finished": "2026-12-11T12:19:09.347Z",
+ "started": "2026-12-12T04:29:36.429Z",
+ "finished": "2026-12-12T04:30:03.142Z",
  "sources": [
   {
    "id": "premier",
    "name": "Premier Hunting Leases",
    "ok": true,
-   "stated": 26,
+   "stated": 25,
    "pages": 1,
    "note": "",
    "http": 200,
    "title": "Search Properties | Premier Hunting Leases",
    "complete": true,
-   "count": 26,
+   "count": 25,
    "missing": 0
   },
   {
