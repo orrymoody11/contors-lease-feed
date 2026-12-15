@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:59:50.295Z",
+ "updated": "2026-12-15T08:56:04.609Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -237,6 +237,24 @@
   },
   {
    "source": "Green Diamond Recreation",
+   "unit": "MN-10315",
+   "acres": "39",
+   "place": "Kemper County, MS",
+   "term": "6/1/2026 to 5/31/2027",
+   "price": "$479.31",
+   "ownAccess": false
+  },
+  {
+   "source": "Green Diamond Recreation",
+   "unit": "BH-10069",
+   "acres": "616",
+   "place": "Jefferson County, AL",
+   "term": "6/1/2026 to 5/31/2027",
+   "price": "$8,433.04",
+   "ownAccess": false
+  },
+  {
+   "source": "Green Diamond Recreation",
    "unit": "MN-10316",
    "acres": "56",
    "place": "Kemper County, MS",
@@ -458,15 +476,6 @@
    "place": "Smith County, MS",
    "term": "6/1/2026 to 5/31/2027",
    "price": "$126.99",
-   "ownAccess": false
-  },
-  {
-   "source": "Green Diamond Recreation",
-   "unit": "MN-10315",
-   "acres": "39",
-   "place": "Kemper County, MS",
-   "term": "6/1/2026 to 5/31/2027",
-   "price": "$479.31",
    "ownAccess": false
   },
   {

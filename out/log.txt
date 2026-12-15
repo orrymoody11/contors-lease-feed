@@ -53,7 +53,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 961ms
+added 2 packages, and audited 3 packages in 1s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -69,8 +69,8 @@ found 0 vulnerabilities
  [
   "greendiamond",
   true,
-  27,
-  27,
+  28,
+  28,
   ""
  ],
  [
@@ -123,8 +123,8 @@ platform readers exit=0
  [
   "bullcreek",
   true,
-  6,
-  6,
+  7,
+  7,
   ""
  ],
  [
@@ -258,7 +258,7 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 121,
+ "count": 123,
  "states": 18,
  "ok": false,
  "issues": [

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T11:09:11.119Z",
+ "updated": "2026-12-15T09:05:16.718Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -173,6 +173,25 @@
    "note": null
   },
   {
+   "id": "bullcreek:120-acres-in-miller-county",
+   "source": "Bull Creek Leasing",
+   "sourceId": "bullcreek",
+   "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
+   "name": "120 acres in Miller County",
+   "state": "AR",
+   "county": "Miller",
+   "acres": 120,
+   "price": 3600,
+   "priceText": "$3600 per year",
+   "per": "year",
+   "term": "1 year from signing",
+   "posted": null,
+   "auction": null,
+   "lat": 33.274499,
+   "lng": -93.917507,
+   "note": null
+  },
+  {
    "id": "bullcreek:240-acres-east-of-saline",
    "source": "Bull Creek Leasing",
    "sourceId": "bullcreek",
@@ -192,14 +211,14 @@
    "note": null
   },
   {
-   "id": "bullcreek:200-acres-near-rodessa-in-caddo-parish",
+   "id": "bullcreek:160-acres-near-rodessa-in-caddo-parish",
    "source": "Bull Creek Leasing",
    "sourceId": "bullcreek",
    "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
-   "name": "200 acres near Rodessa in Caddo Parish",
+   "name": "160 acres near Rodessa in Caddo Parish",
    "state": "LA",
    "county": "Caddo",
-   "acres": 200,
+   "acres": 160,
    "price": 4800,
    "priceText": "$4800 per year",
    "per": "year",
@@ -208,7 +227,7 @@
    "auction": null,
    "lat": 32.99301,
    "lng": -93.97251,
-   "note": "2 tracts of 40 and 160 acres; can be leased separately."
+   "note": null
   },
   {
    "id": "bullcreek:88-5-acres-west-of-vivian",
