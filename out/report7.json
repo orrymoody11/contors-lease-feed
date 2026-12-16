@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-16T10:18:44.563Z",
- "finished": "2026-12-16T10:29:08.998Z",
+ "started": "2026-12-16T20:26:36.512Z",
+ "finished": "2026-12-16T20:37:57.138Z",
  "sources": [
   {
    "id": "forecon",
@@ -68,31 +68,15 @@
   {
    "id": "nebraska",
    "name": "Nebraska Board of Educational Lands and Funds",
-   "ok": true,
-   "http": 200,
+   "ok": false,
    "count": 0,
-   "expected": 0,
-   "problem": null,
-   "skipped": [
-    "Boyd County 16-33-10W",
-    "Boyd County 25-35-11W",
-    "Brown County 36-28-22W",
-    "Dawes County 16-31-49W",
-    "Deuel County 34-13-42W",
-    "Jefferson County 36-01-01E",
-    "Jefferson County 16-01-02E",
-    "Jefferson County 36-01-02E",
-    "Jefferson County 12-01-03E",
-    "Lincoln County 16-12-28W",
-    "Loup County 36-24-19W",
-    "Rock County 16,21-32N-17W",
-    "Wheeler County 16-21-12W"
-   ],
-   "attempts": 1,
+   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://belf.nebraska.gov/recleases.html\", waiting until \"domcontentloaded\"\n",
+   "skipped": [],
+   "attempts": 2,
    "seen": null,
-   "pages": 1,
-   "photoCheck": "14 pictures read, 0 stamped",
-   "pageTitle": "Recleases - Board of Educational Lands and Funds"
+   "pages": null,
+   "photoCheck": null,
+   "pageTitle": null
   },
   {
    "id": "growingassets",
