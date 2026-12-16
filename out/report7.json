@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-16T05:13:34.602Z",
- "finished": "2026-12-16T05:23:18.463Z",
+ "started": "2026-12-16T10:18:44.563Z",
+ "finished": "2026-12-16T10:29:08.998Z",
  "sources": [
   {
    "id": "forecon",
@@ -68,15 +68,31 @@
   {
    "id": "nebraska",
    "name": "Nebraska Board of Educational Lands and Funds",
-   "ok": false,
+   "ok": true,
+   "http": 200,
    "count": 0,
-   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://belf.nebraska.gov/recleases.html\", waiting until \"domcontentloaded\"\n",
-   "skipped": [],
-   "attempts": 2,
+   "expected": 0,
+   "problem": null,
+   "skipped": [
+    "Boyd County 16-33-10W",
+    "Boyd County 25-35-11W",
+    "Brown County 36-28-22W",
+    "Dawes County 16-31-49W",
+    "Deuel County 34-13-42W",
+    "Jefferson County 36-01-01E",
+    "Jefferson County 16-01-02E",
+    "Jefferson County 36-01-02E",
+    "Jefferson County 12-01-03E",
+    "Lincoln County 16-12-28W",
+    "Loup County 36-24-19W",
+    "Rock County 16,21-32N-17W",
+    "Wheeler County 16-21-12W"
+   ],
+   "attempts": 1,
    "seen": null,
-   "pages": null,
-   "photoCheck": null,
-   "pageTitle": null
+   "pages": 1,
+   "photoCheck": "14 pictures read, 0 stamped",
+   "pageTitle": "Recleases - Board of Educational Lands and Funds"
   },
   {
    "id": "growingassets",
@@ -116,17 +132,17 @@
   {
    "id": "bluesky",
    "name": "Blue Sky Real Estate",
-   "ok": false,
+   "ok": true,
    "http": 200,
-   "count": 0,
-   "expected": null,
-   "problem": "read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+   "count": 5,
+   "expected": 5,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": "51 chars, 0 listings, 0 listing links",
+   "attempts": 1,
+   "seen": "18999 chars, 43 listings, 43 listing links",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "One moment, please..."
+   "photoCheck": "120 pictures read, 0 stamped",
+   "pageTitle": "HUNTING PROPERTIES FOR LEASE IN PENNSYLVANIA WILDS – Blue Sky Real Estate"
   },
   {
    "id": "redrock",
@@ -148,15 +164,15 @@
    "name": "Martin Ranch Management",
    "ok": false,
    "http": 200,
-   "count": 0,
+   "count": 19,
    "expected": null,
-   "problem": "read 0, page shows null; section markers not found",
+   "problem": "read 19, page shows null; 18 missing acres/state: martinranch:type-year-round-hunting-lease, martinranch:acreage-1200, martinranch:location-ne-of-del-rio-tx, martinranch:price-45-000-year, martinranch:this-is-a-year-lease-that-allows-access-to-the-ranch-year-round-trophy-whitetail-axis-deer-aoudad-hogs-and-turkey-included-with-lease-this-1200-acre-high-fenced-ranch-has-been-game-managed-since-the-late-1980-s-ranch-is-currently-under-mldp-conservation-option, martinranch:this-is-the-perfect-lease-for-a-small-group-or-company-seeking-a-managed-lease-arrangement-to-maximize-trophy-buck-potential, martinranch:great-hunting-furnished-accommodations-nine-tower-blinds-in-place-duplex-furnished-lodging-open-air-cowboy-camp-for-outdoor-entertaining-cleaning-station-with-ice-machine-elec-winch-hot-water-and-vault-cooler-camp-site-200-yards-off-of-paved-ranch-road-2523, martinranch:what-more-could-you-ask-for-please-budget-at-least-70-000-per-year-for-the-following-expenses, martinranch:45-000-lease-price, martinranch:15-000-feed-program, martinranch:2-000-cabin-utilities-elec-propane, martinranch:3-600-cabin-cleaning-fees-16-trips, martinranch:1-200-internet-fees, martinranch:3-200-misc-expenses, martinranch:landowner-utilizes-del-rio-feed-to-fill-the-ten-judge-stand-and-fill-corn-feeders-as-well-as-the-seven-lamco-protein-feeders-medicated-protein-feed-is-used-to-minimize-anthrax-and-other-common-wildlife-ailments, martinranch:no-bowhunting, martinranch:adults-only, martinranch:no-guests-under-18-years-old; 2027 list, 19 rows",
    "skipped": [],
    "attempts": 2,
-   "seen": "section markers not found",
+   "seen": "2027 list, 19 rows",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "One moment, please..."
+   "photoCheck": "1 pictures read, 0 stamped",
+   "pageTitle": "Martin Ranch Hunting Leases"
   },
   {
    "id": "reynolds",
