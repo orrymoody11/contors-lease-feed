@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-18T02:42:07.376Z",
- "finished": "2026-12-18T02:52:01.619Z",
+ "started": "2026-12-18T16:55:55.251Z",
+ "finished": "2026-12-18T17:06:10.501Z",
  "sources": [
   {
    "id": "forecon",
@@ -27,7 +27,7 @@
    "expected": 7,
    "problem": null,
    "skipped": [
-    "2 Primitive Lots on Caddo Lake"
+    "Lease pending with Gerald L."
    ],
    "attempts": 1,
    "seen": null,
