@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:30:40.279Z",
+ "updated": "2026-12-18T02:52:01.619Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -494,26 +494,6 @@
    "acres": 148.35,
    "price": 999.87,
    "priceText": "$999.87",
-   "per": null,
-   "term": null,
-   "posted": null,
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": null,
-   "place": null
-  },
-  {
-   "id": "afm:61327",
-   "source": "American Forest Management",
-   "sourceId": "afm",
-   "url": "https://afmhuntportal.com/huntersportal",
-   "name": "Property 61327",
-   "state": "AL",
-   "county": "Jefferson",
-   "acres": 258.19,
-   "price": 2127.49,
-   "priceText": "$2,127.49",
    "per": null,
    "term": null,
    "posted": null,
