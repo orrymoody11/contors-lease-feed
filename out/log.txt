@@ -1,4 +1,4 @@
-passed
+sed
 + node reader/test_public.mjs
 state lands, reynolds and none-open tests passed
 + echo 'tests exit=0'
@@ -44,7 +44,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 826ms
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -249,7 +249,7 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 122,
+ "count": 116,
  "states": 18,
  "ok": false,
  "issues": [
