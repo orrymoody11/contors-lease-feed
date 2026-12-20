@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T02:29:36.576Z",
+ "updated": "2026-12-20T16:29:04.672Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -135,22 +135,22 @@
    "note": null
   },
   {
-   "id": "bullcreek:47-acres-near-mcleod",
+   "id": "bullcreek:47-acres-near-bloomburg",
    "source": "Bull Creek Leasing",
    "sourceId": "bullcreek",
    "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
-   "name": "47 acres near McLeod",
+   "name": "47 acres near Bloomburg",
    "state": "TX",
    "county": "Cass",
    "acres": 47,
-   "price": 1600,
-   "priceText": "$1600 per year",
+   "price": 1400,
+   "priceText": "$1400 per year",
    "per": "year",
    "term": "1 year from signing",
    "posted": null,
    "auction": null,
-   "lat": 32.91092,
-   "lng": -94.11246,
+   "lat": 33.12976,
+   "lng": -94.05683,
    "note": null
   },
   {
@@ -189,6 +189,25 @@
    "auction": null,
    "lat": 33.274499,
    "lng": -93.917507,
+   "note": null
+  },
+  {
+   "id": "bullcreek:28-acres-sw-of-fouke",
+   "source": "Bull Creek Leasing",
+   "sourceId": "bullcreek",
+   "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
+   "name": "28 acres SW of Fouke",
+   "state": "AR",
+   "county": "Miller",
+   "acres": 28,
+   "price": 840,
+   "priceText": "$840 per year",
+   "per": "year",
+   "term": "1 year from signing",
+   "posted": null,
+   "auction": null,
+   "lat": 33.16639,
+   "lng": -93.98201,
    "note": null
   },
   {

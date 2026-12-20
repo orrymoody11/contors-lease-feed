@@ -114,8 +114,8 @@ platform readers exit=0
  [
   "bullcreek",
   true,
-  7,
-  7,
+  8,
+  8,
   ""
  ],
  [
@@ -249,7 +249,7 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 116,
+ "count": 117,
  "states": 18,
  "ok": false,
  "issues": [

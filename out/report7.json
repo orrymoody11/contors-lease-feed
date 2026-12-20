@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-20T02:20:14.937Z",
- "finished": "2026-12-20T02:29:36.576Z",
+ "started": "2026-12-20T16:18:52.370Z",
+ "finished": "2026-12-20T16:29:04.672Z",
  "sources": [
   {
    "id": "forecon",
@@ -23,16 +23,16 @@
    "name": "Bull Creek Leasing",
    "ok": true,
    "http": 200,
-   "count": 7,
-   "expected": 7,
+   "count": 8,
+   "expected": 8,
    "problem": null,
    "skipped": [
-    "Lease pending with Gerald L."
+    "2 Primitive Lots on Caddo Lake"
    ],
    "attempts": 1,
    "seen": null,
    "pages": 1,
-   "photoCheck": "9 pictures read, 0 stamped",
+   "photoCheck": "11 pictures read, 0 stamped",
    "pageTitle": "Bull Creek Leasing - AVAILABLE LEASES"
   },
   {
