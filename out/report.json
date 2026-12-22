@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-22T18:15:20.492Z",
- "finished": "2026-12-22T18:15:53.003Z",
+ "started": "2026-12-22T20:43:22.302Z",
+ "finished": "2026-12-22T20:44:05.563Z",
  "sources": [
   {
    "id": "premier",
@@ -77,6 +77,19 @@
    "note": "The site says no properties are currently available.",
    "http": 200,
    "title": "Search Properties Bird Forestry Hunting Leases",
+   "complete": true,
+   "count": 0,
+   "missing": 0
+  },
+  {
+   "id": "bigblack",
+   "name": "Big Black River Holdings",
+   "ok": true,
+   "stated": 0,
+   "pages": 0,
+   "note": "The site says no properties are currently available.",
+   "http": 200,
+   "title": "Search Properties",
    "complete": true,
    "count": 0,
    "missing": 0
