@@ -234,11 +234,25 @@ platform readers exit=0
   ""
  ],
  [
+  "neilltimber",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
+  "tensas",
+  true,
+  0,
+  0,
+  ""
+ ],
+ [
   "hull",
-  false,
-  1,
+  true,
   2,
-  "read 1, page shows 2"
+  2,
+  ""
  ],
  [
   "royomartin",
@@ -280,11 +294,10 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 123,
- "states": 18,
+ "count": 125,
+ "states": 19,
  "ok": false,
  "issues": [
-  "hull: read 1, page shows 2",
   "mdcfl: read 0, page shows null; the lease page heading was not found"
  ]
 }

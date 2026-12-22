@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:54:16.823Z",
+ "updated": "2026-12-22T21:06:41.254Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -1121,6 +1121,26 @@
    "lng": null,
    "note": "Price not posted; contact Hull Forest Products.",
    "place": "the Granville area, Massachusetts"
+  },
+  {
+   "id": "hull:mica-mill-forest-lafond-tract",
+   "source": "Hull Forest Products",
+   "sourceId": "hull",
+   "url": "https://www.hullforest.com/forestry/recreational-leasing/",
+   "name": "Mica Mill Forest Lafond Tract",
+   "state": "MA",
+   "county": null,
+   "acres": 90,
+   "price": null,
+   "priceText": null,
+   "per": null,
+   "term": null,
+   "posted": null,
+   "auction": null,
+   "lat": null,
+   "lng": null,
+   "note": "Price not posted; contact Hull Forest Products.",
+   "place": "the Chester area, Massachusetts"
   },
   {
    "id": "ushunts:dont-miss-this-567-acre-hunting-lease-in-blaine-county-east-pasture",
