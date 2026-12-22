@@ -97,7 +97,14 @@ console.log('page loader tests passed');
     ['Valley Stream Forest / Arnold Roach Tract', 213, 'the Granville area, Massachusetts', 'MA', null, 'timber'], ['Mica Mill Forest Lafond Tract', 90, 'the Chester area, Massachusetts', 'MA', null, 'timber']]);
   assert.equal(check(M.parseHull(h, t.replace('\t90\t', '\tninety\t'))).ok, false);
   assert.equal(check(M.parseHull(h, 'Lease Properties')).ok, false);
+  // hard spaces or a line break inside a cell, and an unusual row above, do not lose a lease
+  for (const [x, y] of [['\t90\t', '\t90\u00a0\t'], ['\t213\t', '\t\u00a0213\n\t'], ['\tAvailable\n', '\t\u00a0Available\u00a0\n'], ['\t\t\t\t\n', '\u00a0\t\u00a0\t\u00a0\t\u00a0\t\u00a0\n']]) {
+    assert.ok(t.includes(x)); const q = check(M.parseHull(h, t.replace(x, y))); assert.equal(q.ok, true, JSON.stringify(y) + q.problem); assert.deepEqual(q.leases.map(l => l.acres), [213, 90]); }
   const none = check(M.parseHull(h, t.replace(/\tAvailable/g, '\tLeased'))); assert.equal(none.ok, true); assert.equal(none.leases.length, 0);
   const tu = (x) => check(M.parseNoneOpen({ id: 'timberlandsunlimited', name: 'T', url: 'u' }, x, { page: /^HUNTING LEASES$/i, none: /no hunting leases available at this time/i }));
   assert.equal(tu('HUNTING LEASES\nThere are no hunting leases available at this time.\nPlease check back later.').ok, true); assert.equal(tu('HUNTING LEASES\n120 acres').ok, false); }
+{ const n = (x, page, none) => check(M.parseNoneOpen({ id: 'n', name: 'N', url: 'u' }, x, { page, none })).ok;
+  assert.equal(n('Hunting Leases\nLands Available for Lease.\nWe Currently Do Not Have Any\nHunting Properties For Lease', /^Hunting Leases$/i, /currently do not have any/i), true);
+  assert.equal(n('Hunting and Farming Leases\nAvailable Leases\nThere are no available leases at this time.', /^Hunting and Farming Leases$/i, /no available leases at this time/i), true);
+  assert.equal(n('Hunting and Farming Leases\nAvailable Leases\nFranklin Parish 223 acres', /^Hunting and Farming Leases$/i, /no available leases at this time/i), false); }
 console.log('hull and timberlands unlimited tests passed');

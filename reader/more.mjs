@@ -202,18 +202,23 @@ export function parseFourRivers(src, text) {
 // One table: parcel and location, acres, cabin, description, status. Cells are split by tabs, and a cell can hold line breaks,
 // so this reads the raw text. "Available" status cells are counted separately from the rows that parse.
 export function parseHull(src, text) {
-  const t = text.replace(/\r/g, ''), a = t.search(/Parcel and Location/i), b = t.search(/For more information on our recreational leasing/i);
+  // hard spaces inside cells made one row unreadable on the first live run (Dec 22, 2026), so every cell is cleaned before it is read
+  const t = text.replace(/\r/g, '').replace(/[\u00a0\u2007\u202f\u200b\ufeff]/g, ' '), a = t.search(/Parcel and Location/i), b = t.search(/For more information on our recreational leasing/i);
   if (a < 0 || b < a) return { leases: [], expected: null, seen: 'the lease table was not found' };
   const body = t.slice(a, b), NAMES = { MA: 'Massachusetts', CT: 'Connecticut', ME: 'Maine', RI: 'Rhode Island', VT: 'Vermont', NH: 'New Hampshire' };
-  const total = (body.match(/\t[ ]*(?:Leased|Available|Currently unavailable|Not currently available[^\n\t]*)[ ]*(?=\n|$)/gi) || []).length;
-  const expected = total ? (body.match(/\t[ ]*Available[ ]*(?=\n|$)/gi) || []).length : null;
-  const leases = [];
-  for (const m of body.matchAll(/(?:^|\n)([^\t]+)\t[ ]*([\d,]+(?:\.\d+)?)[ ]*\t([^\t]*)\t([^\t]*)\t[ ]*Available[ ]*(?=\n|$)/gi)) {
-    const where = m[1].split('\n').map(x => x.trim()).filter(Boolean).join('\n'), st = (where.match(/,\s*([A-Z]{2})\b/) || [])[1] || null;
+  const STATUS = /^(?:Leased|Available|Currently unavailable|Not currently available.*|Status)$/i;
+  const total = (body.match(/\t\s*(?:Leased|Available|Currently unavailable|Not currently available[^\n\t]*)[ ]*(?=\n|$)/gi) || []).length;
+  const expected = total ? (body.match(/\t\s*Available[ ]*(?=\n|$)/gi) || []).length : null;
+  // five cells a row; the last cell of a row and the first cell of the next one share a chunk, split by a line break
+  const cells = body.split('\t').map(c => c.split('\n').map(x => x.trim()).filter(Boolean)), leases = [];
+  cells.forEach((c, i) => {
+    if (i < 4 || !/^Available$/i.test(c[0] || '')) return;
+    const first = cells[i - 4], lines = STATUS.test(first[0] || '') ? first.slice(1) : first, where = lines.join('\n'), acres = (cells[i - 3].join(' ').match(/^([\d,]+(?:\.\d+)?)(?:\s*acres?)?$/i) || [])[1];
+    const st = (where.match(/,\s*([A-Z]{2})\b/) || [])[1] || null;
     // the town is the last words before ", MA": drop a road, lot, tract or forest name in front of it
     const town = st ? where.split(new RegExp(`,\\s*${st}\\b`))[0].split(/[\n,]/).pop().replace(/^.*\b(?:Lane|Road|Rd\.?|Street|St\.|Route \d+|Lot|Tract|Forest)\s+/i, '').trim() : null;
-    const name = where.split('\n')[0].replace(/,.*$/, '').trim();
-    leases.push(lease(src, { unit: slug2(name), name, acres: num(m[2]), state: NAMES[st] ? st : null, place: town && NAMES[st] ? `the ${town} area, ${NAMES[st]}` : null, note: 'Price not posted; contact Hull Forest Products.' }));
-  }
+    const name = (lines[0] || '').replace(/,.*$/, '').trim();
+    leases.push(lease(src, { unit: slug2(name), name: name || null, acres: acres ? num(acres) : null, state: NAMES[st] ? st : null, place: town && NAMES[st] ? `the ${town} area, ${NAMES[st]}` : null, note: 'Price not posted; contact Hull Forest Products.' }));
+  });
   return { leases, expected, seen: `${total} parcels in the table` };
 }

@@ -7,7 +7,7 @@
 // Each one carries an end date and leaves the feed on that date unless it is renewed.
 import fs from 'node:fs';
 
-export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', bigblack: 'timber', hull: 'timber', timberlandsunlimited: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
+export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', bigblack: 'timber', hull: 'timber', neilltimber: 'timber', tensas: 'public', timberlandsunlimited: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
   rms: 'timber', royomartin: 'timber', fourrivers: 'timber', mdcfl: 'public', reynolds: 'timber', westervelt: 'timber', steed: 'timber', flytimber: 'timber', alstate: 'public',
   forecon: 'timber', bullcreek: 'timber', larson: 'timber', growingassets: 'timber', afoa: 'market', ushunts: 'market', nebraska: 'public', owner: 'market' };
 export const ORBIS_URL = { premier: 'https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx', greendiamond: 'https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx',
