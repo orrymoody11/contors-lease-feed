@@ -96,6 +96,23 @@ export function parseMartinRanch(src, text, links, now = new Date()) {
   const yr = +L[a].match(/(\d{4})/)[1], minYr = now.getUTCMonth() >= 5 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
   const rows = L.slice(a + 1, b);
   if (yr < minYr) return { leases: [], expected: 0, seen: `list is for ${yr}, treated as out of date` };
+  // Dec 2026 layout: a heading, then "Acreage: n", "Location: ...", "Price: $n/year" and a description.
+  // Headings and "Acreage:" lines are counted separately and must agree, or the read fails.
+  const details = rows.filter(r => /^Acreage:/i.test(r)).length;
+  if (details) {
+    const at = rows.map((r, i) => /^[A-Za-z .]+?\s+[\d,]+\s+Acre\b[^.:]*$/i.test(r) ? i : -1).filter(i => i >= 0);
+    const leases = at.map((i, k) => {
+      const head = rows[i], b = rows.slice(i + 1, at[k + 1] ?? rows.length), f = (re) => { for (const r of b) { const m = r.match(re); if (m) return m[1].trim(); } return null; };
+      const said = num((head.match(/([\d,]+)\s+Acre/i) || [])[1]), acres = num(f(/^Acreage:\s*([\d,]+)/i) || '');
+      const town = f(/^Location:\s*(?:[NSEW]{1,2}\s+of\s+)?([A-Za-z .]+?),\s*(?:TX|Texas)\b/i), price = f(/^Price:\s*(\$[\d,]+)\s*\/\s*year/i);
+      const link = links.find(x => (x.text || '').trim() === head);
+      const rules = [/high[- ]fenced/i.test(b.join(' ')) && 'High-fenced ranch.', b.some(r => /^NO BOWHUNTING/i.test(r)) && 'No bowhunting.', b.some(r => /^ADULTS ONLY/i.test(r)) && 'Adults only.'].filter(Boolean);
+      if (!price) rules.push('Price not posted; contact the lister.');
+      return lease(src, { unit: slug2(head), name: head.replace(/\s+[\d,]+\s+Acre.*$/i, ''), acres: acres === said ? acres : null, state: town ? 'TX' : null, place: town ? `the ${town} area, Texas` : null,
+        price: price ? num(price) : null, per: price ? 'year' : null, url: link ? link.href : src.url, note: rules.join(' ') || null });
+    });
+    return { leases, expected: at.length === details && at[0] === 0 ? details : null, seen: `${yr} list, ${details} detailed leases` };
+  }
   const leases = rows.map(r => {
     const m = r.match(/^([A-Za-z .]+?)\s+([\d,]+)\s*Acre/i), link = links.find(x => (x.text || '').trim() === r);
     return lease(src, { unit: slug2(r), name: null, acres: m ? num(m[2]) : null, state: 'TX', place: m ? `the ${m[1].trim()} area, Texas` : null,
@@ -179,4 +196,24 @@ export function parseFourRivers(src, text) {
   }
   if (!rows.length) return { leases: [], expected: null, seen: 'the lease table has no rows at all' };
   return { leases, expected: real.length, seen: `${rows.length} table rows, ${rows.length - real.length} of them "no leases" placeholders` };
+}
+
+// ---------- Hull Forest Products (Massachusetts, Connecticut, Maine) ----------
+// One table: parcel and location, acres, cabin, description, status. Cells are split by tabs, and a cell can hold line breaks,
+// so this reads the raw text. "Available" status cells are counted separately from the rows that parse.
+export function parseHull(src, text) {
+  const t = text.replace(/\r/g, ''), a = t.search(/Parcel and Location/i), b = t.search(/For more information on our recreational leasing/i);
+  if (a < 0 || b < a) return { leases: [], expected: null, seen: 'the lease table was not found' };
+  const body = t.slice(a, b), NAMES = { MA: 'Massachusetts', CT: 'Connecticut', ME: 'Maine', RI: 'Rhode Island', VT: 'Vermont', NH: 'New Hampshire' };
+  const total = (body.match(/\t[ ]*(?:Leased|Available|Currently unavailable|Not currently available[^\n\t]*)[ ]*(?=\n|$)/gi) || []).length;
+  const expected = total ? (body.match(/\t[ ]*Available[ ]*(?=\n|$)/gi) || []).length : null;
+  const leases = [];
+  for (const m of body.matchAll(/(?:^|\n)([^\t]+)\t[ ]*([\d,]+(?:\.\d+)?)[ ]*\t([^\t]*)\t([^\t]*)\t[ ]*Available[ ]*(?=\n|$)/gi)) {
+    const where = m[1].split('\n').map(x => x.trim()).filter(Boolean).join('\n'), st = (where.match(/,\s*([A-Z]{2})\b/) || [])[1] || null;
+    // the town is the last words before ", MA": drop a road, lot, tract or forest name in front of it
+    const town = st ? where.split(new RegExp(`,\\s*${st}\\b`))[0].split(/[\n,]/).pop().replace(/^.*\b(?:Lane|Road|Rd\.?|Street|St\.|Route \d+|Lot|Tract|Forest)\s+/i, '').trim() : null;
+    const name = where.split('\n')[0].replace(/,.*$/, '').trim();
+    leases.push(lease(src, { unit: slug2(name), name, acres: num(m[2]), state: NAMES[st] ? st : null, place: town && NAMES[st] ? `the ${town} area, ${NAMES[st]}` : null, note: 'Price not posted; contact Hull Forest Products.' }));
+  }
+  return { leases, expected, seen: `${total} parcels in the table` };
 }

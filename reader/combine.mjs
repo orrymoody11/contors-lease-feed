@@ -7,13 +7,13 @@
 // Each one carries an end date and leaves the feed on that date unless it is renewed.
 import fs from 'node:fs';
 
-export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
+export const KIND = { premier: 'timber', greendiamond: 'timber', legacy: 'timber', kingwood: 'timber', ctc: 'timber', bird: 'timber', campbell: 'timber', bigblack: 'timber', hull: 'timber', timberlandsunlimited: 'timber', afm: 'timber', bluesky: 'timber', redrock: 'market', martinranch: 'market',
   rms: 'timber', royomartin: 'timber', fourrivers: 'timber', mdcfl: 'public', reynolds: 'timber', westervelt: 'timber', steed: 'timber', flytimber: 'timber', alstate: 'public',
   forecon: 'timber', bullcreek: 'timber', larson: 'timber', growingassets: 'timber', afoa: 'market', ushunts: 'market', nebraska: 'public', owner: 'market' };
 export const ORBIS_URL = { premier: 'https://www.premierhuntingleases.com/AvailableAreas/SearchProperties.aspx', greendiamond: 'https://www.gdrecreation.com/AvailableAreas/SearchProperties.aspx',
   legacy: 'https://huntingleases.legacywildlife.com/AvailableAreas/SearchProperties.aspx', kingwood: 'https://hunt.kingwoodforestry.com/AvailableAreas/SearchProperties.aspx',
   ctc: 'https://ctchunting.com/AvailableAreas/SearchProperties.aspx', bird: 'https://hunt.birdforestry.com/AvailableAreas/SearchProperties.aspx',
-  campbell: 'https://www.cglease.com/AvailableAreas/SearchProperties.aspx' };
+  campbell: 'https://www.cglease.com/AvailableAreas/SearchProperties.aspx', bigblack: 'https://rec.bigblackriver.com/AvailableAreas/SearchProperties.aspx' };
 // Sources removed on purpose (their terms bar automated reading). Their old listings and status are dropped
 // at once rather than carried over as a failure. tir: hosted on a My Outdoor Agent subdomain; MOA terms ban bots.
 export const RETIRED = new Set(['tir']);
@@ -41,7 +41,7 @@ export function fromOther(l) {
     term: l.term ? l.term.replace(/\s+thru\s+/i, ' to ') : l.term, note: l.note };
   if (l.sourceId === 'growingassets' && /\/acre/i.test(l.priceText || '')) { out.pricePerAcre = num(l.priceText); out.per = null; out.note = `$${out.pricePerAcre.toFixed(2)} an acre plus insurance; the lister does not say if it is billed yearly or by season.`; }
   if (l.sourceId === 'ushunts') out.note = l.note;
-  if (l.sourceId === 'forecon') { out.note = 'Call or email the forester for the price.'; out.posted = l.posted; }
+  if (l.sourceId === 'forecon') { out.note = 'See the listing for the price, or call the forester if none is posted.'; out.posted = l.posted; }
   if (l.sourceId === 'afoa') out.posted = l.posted;
   if (l.sourceId === 'afm') out.note = 'Find it by property ID on the lister\'s page.';
   if (l.sourceId === 'larson') out.name = `${l.acres} acres in ${out.county}`;

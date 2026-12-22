@@ -47,6 +47,15 @@ import('./combine.mjs').then(({ fromOrbis, fromOther }) => {
   const r = M.parseMartinRanch(src, t, [], new Date('2026-11-26T00:00:00Z'));
   assert.equal(r.leases.length, 1); assert.equal(r.expected, 1); assert.equal(r.leases[0].acres, 1351); assert.equal(r.leases[0].place, 'the Rocksprings area, Texas');
   const old = M.parseMartinRanch(src, t, [], new Date('2027-07-01T00:00:00Z')); assert.equal(old.leases.length, 0); assert.equal(old.expected, 0); }
+// Martin Ranch, Dec 2026 layout: one lease over many lines
+{ const t = fs.readFileSync(new URL('./fixtures/martin2027.txt', import.meta.url), 'utf8'), src = { id: 'martinranch', name: 'Martin Ranch Management', url: 'https://www.martinranch.com/leases/' }, now = new Date('2026-12-22T00:00:00Z');
+  const r = check(M.parseMartinRanch(src, t, [], now)); assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 1);
+  const x = fromOther(r.leases[0]); assert.deepEqual([x.acres, x.price, x.per, x.state, x.county, x.name], [1200, 45000, 'year', 'TX', 'the Del Rio area, Texas', 'Loma Seco']);
+  assert.equal(x.note, 'High-fenced ranch. No bowhunting. Adults only.');
+  const two = t.replace('** The following leases are samples', 'Comstock 900 Acre Hunting Lease\nAcreage: 900\nLocation: Comstock, TX\nPrice: $9,000/year\n** The following leases are samples');
+  const r2 = check(M.parseMartinRanch(src, two, [], now)); assert.equal(r2.ok, true, r2.problem); assert.deepEqual(r2.leases.map(l => l.acres), [1200, 900]);
+  assert.equal(check(M.parseMartinRanch(src, two.replace('Acreage: 900\n', ''), [], now)).ok, false);
+  assert.equal(check(M.parseMartinRanch(src, t.replace('Acreage: 1200', 'Acreage: 2100'), [], now)).ok, false); }
 console.log('red rock and martin ranch tests passed');
 
 // Shared page loader (pageload.mjs): pages merge by id; a stamped picture drops only the lease its card names
@@ -80,3 +89,15 @@ console.log('red rock and martin ranch tests passed');
   assert.equal(P.soldFilter({ leases: [mr], expected: 1 }, []).leases.length, 1);
   assert.ok(P.STAMP.test('SOLD!') && P.STAMP.test('LEASED BY') && !P.STAMP.test('Hunting Lease') && !P.STAMP.test('soldier creek')); }
 console.log('page loader tests passed');
+
+// Hull Forest Products: only "Available" rows; a row that stops parsing fails the read
+{ const h = { id: 'hull', name: 'Hull Forest Products', url: 'u' }, t = fs.readFileSync(new URL('./fixtures/hull.txt', import.meta.url), 'utf8');
+  const r = check(M.parseHull(h, t)); assert.equal(r.ok, true, r.problem);
+  assert.deepEqual(r.leases.map(l => { const x = fromOther(l); return [x.name, x.acres, x.county, x.state, x.price, x.kind]; }), [
+    ['Valley Stream Forest / Arnold Roach Tract', 213, 'the Granville area, Massachusetts', 'MA', null, 'timber'], ['Mica Mill Forest Lafond Tract', 90, 'the Chester area, Massachusetts', 'MA', null, 'timber']]);
+  assert.equal(check(M.parseHull(h, t.replace('\t90\t', '\tninety\t'))).ok, false);
+  assert.equal(check(M.parseHull(h, 'Lease Properties')).ok, false);
+  const none = check(M.parseHull(h, t.replace(/\tAvailable/g, '\tLeased'))); assert.equal(none.ok, true); assert.equal(none.leases.length, 0);
+  const tu = (x) => check(M.parseNoneOpen({ id: 'timberlandsunlimited', name: 'T', url: 'u' }, x, { page: /^HUNTING LEASES$/i, none: /no hunting leases available at this time/i }));
+  assert.equal(tu('HUNTING LEASES\nThere are no hunting leases available at this time.\nPlease check back later.').ok, true); assert.equal(tu('HUNTING LEASES\n120 acres').ok, false); }
+console.log('hull and timberlands unlimited tests passed');

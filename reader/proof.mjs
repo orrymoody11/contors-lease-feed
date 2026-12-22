@@ -11,6 +11,7 @@ const SOURCES = (process.env.SOURCES_JSON ? JSON.parse(process.env.SOURCES_JSON)
   { id: 'kingwood', name: 'Kingwood Forestry',            url: 'https://hunt.kingwoodforestry.com/AvailableAreas/SearchProperties.aspx' },
   { id: 'ctc',      name: 'Coastal Timberlands Company',  url: 'https://ctchunting.com/AvailableAreas/SearchProperties.aspx' },
   { id: 'bird',     name: 'Bird Forestry',                url: 'https://hunt.birdforestry.com/AvailableAreas/SearchProperties.aspx' },
+  { id: 'bigblack', name: 'Big Black River Holdings',     url: 'https://rec.bigblackriver.com/AvailableAreas/SearchProperties.aspx' },
   { id: 'campbell', name: 'Campbell Global',              url: 'https://www.cglease.com/AvailableAreas/SearchProperties.aspx' },
 ]);
 

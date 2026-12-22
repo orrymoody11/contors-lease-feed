@@ -26,7 +26,9 @@ function lease(src, o) {
 export function parseForecon(src, text, links) {
   const L = norm(text), leases = [];
   for (let i = 0; i < L.length; i++) {
-    const a = L[i].match(/^±?\s*([\d,]+(?:\.\d+)?)\s+ACRES$/i);
+    // some tiles leave off the word: a bare "999.4" counts only when a posting date is the very next line
+    const a = L[i].match(/^±?\s*([\d,]+(?:\.\d+)?)\s+ACRES$/i)
+      || (/^[A-Z]{3} \d{1,2}, \d{4}$/i.test(L[i + 1] || '') && L[i].match(/^±?\s*([\d,]+(?:\.\d+)?)$/));
     if (!a) continue;
     const posted = L[i + 1] && /^[A-Z]{3} \d{1,2}, \d{4}$/i.test(L[i + 1]) ? isoDate(L[i + 1]) : null;
     const name = L[i + 2] || null;

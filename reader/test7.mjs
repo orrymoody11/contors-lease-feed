@@ -14,6 +14,10 @@ assert.deepEqual([x.acres, x.county, x.state, x.url], [2746.9, 'Clay', 'WV', 'ht
 x = by(r, l => l.name === 'Oxford Tract'); assert.deepEqual([x.acres, x.county, x.state, x.posted], [307, 'Chenango', 'NY', '2026-07-20']);
 assert.equal(by(r, l => l.name === 'Red Mill Brook Tract').county, 'Mckean'.replace('Mckean', 'McKean'));
 
+// A tile that shows "999.4" with no "ACRES" (Lily Fork, Dec 15, 2026) is still read; a bare number elsewhere is not a lease.
+r = S.check(S.parseForecon(src('forecon', 'FORECON', 'u'), F('forecon.txt').replace('2,746.9 ACRES', '2,746.9') + '\n1954\n', links('forecon.links.txt')));
+assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 7); assert.equal(by(r, l => l.state === 'WV' && l.county === 'Clay').acres, 2746.9);
+
 r = S.check(S.parseBullCreek(src('bullcreek', 'Bull Creek', 'u'), F('bullcreek.txt')));
 assert.equal(r.ok, true, r.problem); assert.equal(r.leases.length, 5); assert.equal(r.skipped.length, 1);
 x = by(r, l => l.acres === 459.5); assert.deepEqual([x.state, x.county, x.price, x.lat, x.lng], ['TX', 'Cass', 13800, 33.20934, -94.05907]);

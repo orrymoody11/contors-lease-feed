@@ -24,6 +24,8 @@ const SOURCES = [
   { id: 'steed', name: 'Steed Timber', url: 'https://www.steedtimber.com/hunting.html', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /tracts available for hunting lease/i, none: /^No Tracts available\.?$/i }) },
   { id: 'flytimber', name: 'Fly Timber', url: 'https://www.flytimber.com/buy-sell-or-lease-land/', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^LAND FOR LEASE$/i, none: /all lease options are full/i }) },
   { id: 'rms', name: 'Resource Management Service', url: 'https://landsales.resourcemgt.com/hunting-recreation/search', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^HUNTING & RECREATION$/i, none: /^Hunting tracts coming soon\.?$/i }) },
+  { id: 'timberlandsunlimited', name: 'Timberlands Unlimited', url: 'https://www.timberlandsunlimited.com/hunting_leases.php', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /^HUNTING LEASES$/i, none: /no hunting leases available at this time/i }) },
+  { id: 'hull', name: 'Hull Forest Products', url: 'https://www.hullforest.com/forestry/recreational-leasing/', parse: (s, p) => M.parseHull(s, p.text) },
   { id: 'royomartin', name: 'RoyOMartin', url: 'https://gis.royomartin.com/huntlease/', parse: (s, p) => M.parseRoyOMartin(s, p.text) },
   { id: 'fourrivers', name: 'Four Rivers Land & Timber', url: 'https://fourriversltc.com/available-leases/', parse: (s, p) => M.parseFourRivers(s, p.text) },
   // Maryland Chesapeake Forest: hunt-club tracts go out by a lottery each August; none were offered for 2026
