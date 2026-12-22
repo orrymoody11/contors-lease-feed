@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-21T20:26:32.049Z",
- "finished": "2026-12-21T20:27:03.867Z",
+ "started": "2026-12-22T04:09:24.162Z",
+ "finished": "2026-12-22T04:09:54.257Z",
  "sources": [
   {
    "id": "premier",
@@ -46,13 +46,13 @@
    "id": "kingwood",
    "name": "Kingwood Forestry",
    "ok": true,
-   "stated": 2,
+   "stated": 1,
    "pages": 1,
    "note": "",
    "http": 200,
    "title": "Search Properties",
    "complete": true,
-   "count": 2,
+   "count": 1,
    "missing": 0
   },
   {
