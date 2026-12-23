@@ -54,7 +54,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 984ms
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
