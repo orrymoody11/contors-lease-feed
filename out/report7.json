@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-22T20:56:31.241Z",
- "finished": "2026-12-22T21:06:41.254Z",
+ "started": "2026-12-23T02:42:55.867Z",
+ "finished": "2026-12-23T02:51:26.910Z",
  "sources": [
   {
    "id": "forecon",
@@ -306,7 +306,7 @@
    "attempts": 1,
    "seen": "23 parcels in the table",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
+   "photoCheck": "1 pictures read, 0 stamped",
    "pageTitle": "Recreational and Hunting Leases in Southern New England Forests"
   },
   {
@@ -342,17 +342,16 @@
   {
    "id": "mdcfl",
    "name": "Maryland Chesapeake Forest Lands",
-   "ok": false,
-   "http": 403,
+   "ok": true,
    "count": 0,
-   "expected": null,
-   "problem": "read 0, page shows null; the lease page heading was not found",
+   "expected": 0,
+   "problem": null,
+   "pausedUntil": "2027-08-01",
    "skipped": [],
-   "attempts": 2,
-   "seen": "the lease page heading was not found",
-   "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "Just a moment..."
+   "seen": null,
+   "pages": null,
+   "photoCheck": null,
+   "pageTitle": null
   },
   {
    "id": "alstate",

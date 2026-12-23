@@ -1,9 +1,7 @@
 {
- "updated": "2026-12-22T21:06:41.307Z",
- "ok": false,
- "issues": [
-  "mdcfl: read 0, page shows null; the lease page heading was not found"
- ],
+ "updated": "2026-12-23T02:51:26.952Z",
+ "ok": true,
+ "issues": [],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",

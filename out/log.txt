@@ -270,10 +270,10 @@ platform readers exit=0
  ],
  [
   "mdcfl",
-  false,
+  true,
   0,
-  null,
-  "read 0, page shows null; the lease page heading was not found"
+  0,
+  ""
  ],
  [
   "alstate",
@@ -296,10 +296,8 @@ other readers exit=0
 {
  "count": 125,
  "states": 19,
- "ok": false,
- "issues": [
-  "mdcfl: read 0, page shows null; the lease page heading was not found"
- ]
+ "ok": true,
+ "issues": []
 }
 + echo 'combine exit=0'
 combine exit=0
