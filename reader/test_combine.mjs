@@ -121,4 +121,12 @@ assert.match(report.issues.join(), /bullcreek: not in this run/); assert.ok(feed
     assert.deepEqual(r.bad, [], 'reader/owner.json has a bad entry: ' + r.bad.join('; ')); assert.equal(r.leases.length, real.leases.length);
     for (const l of r.leases) assert.ok(!/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/.test(JSON.stringify(l)), 'no email or phone in an owner listing: ' + l.id); }
 }
+// a paused source (Maryland, until its August lottery): listed, no leases, no alert; read again from that date
+{ const S = await import('./sources.mjs'), md = { id: 'mdcfl', name: 'Maryland Chesapeake Forest Lands', url: 'x', pausedUntil: '2027-08-01' };
+  assert.equal(S.isPaused(md, new Date('2027-07-31T23:00:00Z')), true); assert.equal(S.isPaused(md, new Date('2027-08-01T00:00:00Z')), false); assert.equal(S.isPaused({ id: 'x' }), false);
+  const p = S.pausedResult(md), row = { id: p.id, name: p.name, ok: p.ok, count: p.leases.length, problem: null, pausedUntil: p.pausedUntil };
+  const before = { version: 1, leases: [], sources: [{ id: 'mdcfl', name: md.name, ok: false, count: 0, lastGood: '2026-12-01T00:00:00.000Z', problem: 'HTTP 403' }] };
+  const { feed, report } = combine({ orbisFeed: { leases: [] }, orbisReport: { sources: [] }, feed7: { leases: [] }, report7: { sources: [row] }, prev: before, now: T0 });
+  assert.deepEqual(feed.sources, [{ id: 'mdcfl', name: md.name, ok: true, count: 0, lastGood: '2026-12-01T00:00:00.000Z', problem: null, pausedUntil: '2027-08-01' }]);
+  assert.equal(report.ok, true); assert.deepEqual(report.issues, []); }
 console.log('all combine tests passed');

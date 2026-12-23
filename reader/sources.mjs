@@ -193,3 +193,8 @@ export function check(r) {
     + (r.expected == null && r.seen ? `; ${r.seen}` : '');
   return r;
 }
+
+// A source with nothing to read until a known date is skipped until then. It stays in the source list with no leases
+// and raises no alert; from that date on it is read, and alerts, like any other source.
+export const isPaused = (s, now = new Date()) => !!s.pausedUntil && now.toISOString().slice(0, 10) < s.pausedUntil;
+export const pausedResult = (s) => ({ id: s.id, name: s.name, url: s.url, ok: true, leases: [], expected: 0, skipped: [], pausedUntil: s.pausedUntil });

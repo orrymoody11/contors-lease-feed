@@ -86,7 +86,7 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
   // which stopped the feed from being published whenever a source failed that way (Nov 29 and Dec 4, 2026)
   const line = (t) => t ? String(t).replace(/=+ logs =+[\s\S]*$/, '').replace(/\s+/g, ' ').trim() || null : null;
   for (const s of orbisReport?.sources || []) status[s.id] = { id: s.id, name: s.name, ok: !!s.ok && !orbisReport.fatal, count: s.count, problem: line(s.note) };
-  for (const s of report7?.sources || []) status[s.id] = { id: s.id, name: s.name || null, ok: !!s.ok && !report7.fatal, count: s.count, problem: line(s.problem) };
+  for (const s of report7?.sources || []) status[s.id] = { id: s.id, name: s.name || null, ok: !!s.ok && !report7.fatal, count: s.count, problem: line(s.problem), ...(s.pausedUntil ? { pausedUntil: s.pausedUntil } : {}) };
   const byName = Object.fromEntries((orbisReport?.sources || []).map(s => [s.name, s]));
   let fresh = [];
   for (const l of orbisFeed?.leases || []) { const s = byName[l.source]; if (s) fresh.push(fromOrbis(l, s)); }
@@ -118,7 +118,7 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
     leases.push(...keep);
     s.count = keep.length; s.lastGood = prevSrc[s.id]?.lastGood || null; s.carried = keep.length;
   }
-  for (const s of Object.values(status)) if (s.ok) s.lastGood = nowIso;
+  for (const s of Object.values(status)) if (s.ok) s.lastGood = s.pausedUntil ? prevSrc[s.id]?.lastGood || null : nowIso; // a paused source was not read
   // small tracts out (auctions have no acreage on the list)
   const small = leases.filter(l => l.per !== 'auction' && (l.acres == null || l.acres < MIN_ACRES));
   let out = leases.filter(l => !small.includes(l));
@@ -138,7 +138,7 @@ export function combine({ orbisFeed, orbisReport, feed7, report7, owner, prev: p
   const seen = {};
   for (const l of out) { const k = [l.state, l.county, l.acres, l.price].join('|'); if (seen[k] && seen[k] !== l.sourceId) issues.push(`possible duplicate: ${l.id} and a ${seen[k]} lease`); seen[k] = l.sourceId; }
   out.sort((a, b) => a.state.localeCompare(b.state) || (a.county || '').localeCompare(b.county || '') || (b.acres || 0) - (a.acres || 0));
-  const sources = Object.values(status).sort((a, b) => a.id.localeCompare(b.id)).map(s => ({ id: s.id, name: s.name || prevSrc[s.id]?.name || null, ok: s.ok, count: out.filter(l => l.sourceId === s.id).length, lastGood: s.lastGood || null, problem: s.ok ? null : s.problem }));
+  const sources = Object.values(status).sort((a, b) => a.id.localeCompare(b.id)).map(s => ({ id: s.id, name: s.name || prevSrc[s.id]?.name || null, ok: s.ok, count: out.filter(l => l.sourceId === s.id).length, lastGood: s.lastGood || null, problem: s.ok ? null : s.problem, ...(s.ok && s.pausedUntil ? { pausedUntil: s.pausedUntil } : {}) }));
   for (const s of sources) if (s.ok && s.id !== OWNER.id && s.count === 0 && (prevSrc[s.id]?.count || 0) > 0) issues.push(`${s.id}: now shows no open leases`);
   for (const b of own?.bad || []) issues.push(`owner: entry left out, check its ${b.split(': ')[1]} (${b.split(': ')[0]})`);
   for (const e of own?.soon || []) issues.push(`ending soon: ${e}`);

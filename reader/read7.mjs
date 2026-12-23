@@ -30,8 +30,9 @@ const SOURCES = [
   { id: 'hull', name: 'Hull Forest Products', url: 'https://www.hullforest.com/forestry/recreational-leasing/', parse: (s, p) => M.parseHull(s, p.text) },
   { id: 'royomartin', name: 'RoyOMartin', url: 'https://gis.royomartin.com/huntlease/', parse: (s, p) => M.parseRoyOMartin(s, p.text) },
   { id: 'fourrivers', name: 'Four Rivers Land & Timber', url: 'https://fourriversltc.com/available-leases/', parse: (s, p) => M.parseFourRivers(s, p.text) },
-  // Maryland Chesapeake Forest: hunt-club tracts go out by a lottery each August; none were offered for 2026
-  { id: 'mdcfl', name: 'Maryland Chesapeake Forest Lands', url: 'https://dnr.maryland.gov/forests/Pages/publiclands/CFL/Hunting-Tract-Lottery.aspx', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /Hunting Tract Lottery/i, none: /no tracts are available in the lottery/i }) },
+  // Maryland Chesapeake Forest: hunt-club tracts go out by a lottery each August; none were offered for 2026.
+  // Its site blocks automated visits, and its page says to check back in August 2027, so it is not read until then.
+  { id: 'mdcfl', pausedUntil: '2027-08-01', name: 'Maryland Chesapeake Forest Lands', url: 'https://dnr.maryland.gov/forests/Pages/publiclands/CFL/Hunting-Tract-Lottery.aspx', parse: (s, p) => M.parseNoneOpen(s, p.text, { page: /Hunting Tract Lottery/i, none: /no tracts are available in the lottery/i }) },
   // Alabama State Lands: sealed-bid rounds; the tract list and deadline are in the round's bid notice (PDF)
   { id: 'alstate', name: 'Alabama State Lands Division', url: 'https://www.outdooralabama.com/public-notices/hunting-leases', prepare: (p, ctx) => A.loadNotice(p, (u) => grab(ctx, u, true)), parse: (s, p) => A.parseAlState(s, p.notice) },
   { id: 'ushunts', name: 'US Hunts', url: 'https://ushunts.com/collections/available-leases', parse: (s, p) => S.parseUsHunts(s, p.text, p.products, p.states) },
@@ -53,6 +54,7 @@ let fatal = null;
 try {
   const browser = await chromium.launch();
   for (const s of SOURCES) {
+    if (S.isPaused(s)) { results.push(S.pausedResult(s)); continue; }
     const ctx = await browser.newContext();
     const r = { id: s.id, name: s.name, url: s.url, ok: false, leases: [] };
     for (let attempt = 1; attempt <= 2; attempt++) {
@@ -112,6 +114,6 @@ try {
 
 fs.mkdirSync('out', { recursive: true });
 const finished = new Date().toISOString();
-fs.writeFileSync('out/report7.json', JSON.stringify({ fatal, started, finished, sources: results.map(r => ({ id: r.id, name: r.name, ok: r.ok, http: r.http, count: r.leases.length, expected: r.expected, problem: r.problem || null, skipped: r.skipped || [], stateFilter: r.stateFilter, attempts: r.attempts, seen: r.seen || null, pages: r.pages || null, photoCheck: r.photoCheck || null, pageTitle: r.pageTitle || null })) }, null, 1));
+fs.writeFileSync('out/report7.json', JSON.stringify({ fatal, started, finished, sources: results.map(r => ({ id: r.id, name: r.name, ok: r.ok, http: r.http, count: r.leases.length, expected: r.expected, problem: r.problem || null, pausedUntil: r.pausedUntil || undefined, skipped: r.skipped || [], stateFilter: r.stateFilter, attempts: r.attempts, seen: r.seen || null, pages: r.pages || null, photoCheck: r.photoCheck || null, pageTitle: r.pageTitle || null })) }, null, 1));
 fs.writeFileSync('out/feed7.json', JSON.stringify({ updated: finished, leases: results.flatMap(r => r.leases) }, null, 1));
 console.log(JSON.stringify(results.map(r => [r.id, r.ok, r.leases.length, r.expected, r.problem || '']), null, 1));
