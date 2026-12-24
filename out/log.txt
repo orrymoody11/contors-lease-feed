@@ -54,7 +54,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 920ms
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -172,10 +172,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  true,
-  5,
-  5,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
  ],
  [
   "redrock",
@@ -186,10 +186,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  true,
-  1,
-  1,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; section markers not found"
  ],
  [
   "reynolds",
@@ -207,10 +207,10 @@ platform readers exit=0
  ],
  [
   "steed",
-  true,
+  false,
   0,
-  0,
-  ""
+  null,
+  "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.steedtimber.com/hunting.html\", waiting until \"domcontentloaded\"\n"
  ],
  [
   "flytimber",
@@ -296,8 +296,12 @@ other readers exit=0
 {
  "count": 125,
  "states": 19,
- "ok": true,
- "issues": []
+ "ok": false,
+ "issues": [
+  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+  "martinranch: read 0, page shows null; section markers not found",
+  "steed: Error: page.goto: Timeout 45000ms exceeded. Call log: - navigating to \"https://www.steedtimber.com/hunting.html\", waiting until \"domcontentloaded\""
+ ]
 }
 + echo 'combine exit=0'
 combine exit=0
