@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-24T03:41:38.007Z",
- "finished": "2026-12-24T03:50:43.440Z",
+ "started": "2026-12-24T17:55:58.878Z",
+ "finished": "2026-12-24T18:04:08.223Z",
  "sources": [
   {
    "id": "forecon",
@@ -132,17 +132,17 @@
   {
    "id": "bluesky",
    "name": "Blue Sky Real Estate",
-   "ok": false,
+   "ok": true,
    "http": 200,
-   "count": 0,
-   "expected": null,
-   "problem": "read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+   "count": 5,
+   "expected": 5,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": "51 chars, 0 listings, 0 listing links",
+   "attempts": 1,
+   "seen": "18999 chars, 43 listings, 43 listing links",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "One moment, please..."
+   "photoCheck": "120 pictures read, 0 stamped",
+   "pageTitle": "HUNTING PROPERTIES FOR LEASE IN PENNSYLVANIA WILDS – Blue Sky Real Estate"
   },
   {
    "id": "redrock",
@@ -162,17 +162,17 @@
   {
    "id": "martinranch",
    "name": "Martin Ranch Management",
-   "ok": false,
+   "ok": true,
    "http": 200,
-   "count": 0,
-   "expected": null,
-   "problem": "read 0, page shows null; section markers not found",
+   "count": 1,
+   "expected": 1,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": "section markers not found",
+   "attempts": 1,
+   "seen": "2027 list, 1 detailed leases",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "One moment, please..."
+   "photoCheck": "1 pictures read, 0 stamped",
+   "pageTitle": "Martin Ranch Hunting Leases"
   },
   {
    "id": "reynolds",
@@ -207,15 +207,17 @@
   {
    "id": "steed",
    "name": "Steed Timber",
-   "ok": false,
+   "ok": true,
+   "http": 200,
    "count": 0,
-   "problem": "Error: page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://www.steedtimber.com/hunting.html\", waiting until \"domcontentloaded\"\n",
+   "expected": 0,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": null,
-   "pages": null,
-   "photoCheck": null,
-   "pageTitle": null
+   "attempts": 1,
+   "seen": "page says: No Tracts available",
+   "pages": 1,
+   "photoCheck": "2 pictures read, 0 stamped",
+   "pageTitle": "Steed Timber Company, Inc. Located in Lincoln, Alabama - Hunting Leases"
   },
   {
    "id": "flytimber",
