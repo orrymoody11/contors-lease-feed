@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-25T03:22:05.506Z",
- "finished": "2026-12-25T03:31:35.579Z",
+ "started": "2026-12-25T17:56:02.024Z",
+ "finished": "2026-12-25T18:03:44.144Z",
  "sources": [
   {
    "id": "forecon",
@@ -306,7 +306,7 @@
    "attempts": 1,
    "seen": "23 parcels in the table",
    "pages": 1,
-   "photoCheck": "1 pictures read, 0 stamped",
+   "photoCheck": "0 pictures read, 0 stamped",
    "pageTitle": "Recreational and Hunting Leases in Southern New England Forests"
   },
   {
