@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-25T17:56:02.024Z",
- "finished": "2026-12-25T18:03:44.144Z",
+ "started": "2026-12-26T03:20:45.580Z",
+ "finished": "2026-12-26T03:30:09.894Z",
  "sources": [
   {
    "id": "forecon",
@@ -267,17 +267,17 @@
   {
    "id": "neilltimber",
    "name": "Neill Timberland Management",
-   "ok": true,
-   "http": 200,
+   "ok": false,
+   "http": 429,
    "count": 0,
-   "expected": 0,
-   "problem": null,
+   "expected": null,
+   "problem": "read 0, page shows null; the lease page heading was not found",
    "skipped": [],
-   "attempts": 1,
-   "seen": "page says: We Currently Do Not Have Any",
+   "attempts": 2,
+   "seen": "the lease page heading was not found",
    "pages": 1,
-   "photoCheck": "2 pictures read, 0 stamped",
-   "pageTitle": "Hunting Leases - NEILL TIMBERLAND MANAGEMENT, INC"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "Just a moment..."
   },
   {
    "id": "tensas",
@@ -306,7 +306,7 @@
    "attempts": 1,
    "seen": "23 parcels in the table",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
+   "photoCheck": "1 pictures read, 0 stamped",
    "pageTitle": "Recreational and Hunting Leases in Southern New England Forests"
   },
   {

@@ -1,7 +1,10 @@
 {
- "updated": "2026-12-25T18:03:44.181Z",
- "ok": true,
- "issues": [],
+ "updated": "2026-12-26T03:30:09.935Z",
+ "ok": false,
+ "issues": [
+  "neilltimber: read 0, page shows null; the lease page heading was not found",
+  "ending soon: owner:mckinley-island-ky (5 days left)"
+ ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
   "kingwood:MC-AR-3081-01 (3 acres)",
