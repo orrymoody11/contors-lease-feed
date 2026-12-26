@@ -1,8 +1,7 @@
 {
- "updated": "2026-12-26T03:30:09.935Z",
- "ok": false,
+ "updated": "2026-12-26T17:07:46.010Z",
+ "ok": true,
  "issues": [
-  "neilltimber: read 0, page shows null; the lease page heading was not found",
   "ending soon: owner:mckinley-island-ky (5 days left)"
  ],
  "leftOutSmall": [

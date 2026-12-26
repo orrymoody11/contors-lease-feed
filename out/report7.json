@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-26T03:20:45.580Z",
- "finished": "2026-12-26T03:30:09.894Z",
+ "started": "2026-12-26T16:59:38.265Z",
+ "finished": "2026-12-26T17:07:45.967Z",
  "sources": [
   {
    "id": "forecon",
@@ -267,17 +267,17 @@
   {
    "id": "neilltimber",
    "name": "Neill Timberland Management",
-   "ok": false,
-   "http": 429,
+   "ok": true,
+   "http": 200,
    "count": 0,
-   "expected": null,
-   "problem": "read 0, page shows null; the lease page heading was not found",
+   "expected": 0,
+   "problem": null,
    "skipped": [],
-   "attempts": 2,
-   "seen": "the lease page heading was not found",
+   "attempts": 1,
+   "seen": "page says: We Currently Do Not Have Any",
    "pages": 1,
-   "photoCheck": "0 pictures read, 0 stamped",
-   "pageTitle": "Just a moment..."
+   "photoCheck": "2 pictures read, 0 stamped",
+   "pageTitle": "Hunting Leases - NEILL TIMBERLAND MANAGEMENT, INC"
   },
   {
    "id": "tensas",
