@@ -54,7 +54,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 960ms
+added 2 packages, and audited 3 packages in 1s
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -298,7 +298,7 @@ other readers exit=0
  "states": 19,
  "ok": true,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (5 days left)"
+  "ending soon: owner:mckinley-island-ky (4 days left)"
  ]
 }
 + echo 'combine exit=0'
