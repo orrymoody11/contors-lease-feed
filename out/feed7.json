@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:24:38.455Z",
+ "updated": "2026-12-28T21:51:03.831Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -304,25 +304,6 @@
    "lat": 34.744493,
    "lng": -87.155137,
    "note": "Posted by Growing Assets."
-  },
-  {
-   "id": "larson:old-brook-timber-management-approximately-546-03-acres-in-bibb-county-alabama",
-   "source": "Larson & McGowin",
-   "sourceId": "larson",
-   "url": "https://larsonmcgowin.com/properties/old-brook-timber-management-approximately-546-03-acres-in-bibb-county-alabama/",
-   "name": "Old Brook Timber Management – Approximately 546.03 acres in Bibb County, Alabama",
-   "state": "AL",
-   "county": "Bibb",
-   "acres": 546.03,
-   "price": 5547.66,
-   "priceText": "$10.16/Acre including insurance",
-   "per": "year",
-   "term": "May 1, 2026 thru April 30, 2027",
-   "posted": null,
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": null
   },
   {
    "id": "growingassets:HPT07",
@@ -1061,26 +1042,6 @@
    "lng": null,
    "note": "Price not posted; contact the lister.",
    "place": "the Horton area, Kansas"
-  },
-  {
-   "id": "redrock:holt-county-lease-73-acre-property",
-   "source": "Red Rock Wildlife",
-   "sourceId": "redrock",
-   "url": "https://redrockwildlife.com/hunting-leases/",
-   "name": null,
-   "state": "MO",
-   "county": "Holt",
-   "acres": 73,
-   "price": null,
-   "priceText": null,
-   "per": null,
-   "term": null,
-   "posted": null,
-   "auction": null,
-   "lat": null,
-   "lng": null,
-   "note": "Price not posted; contact the lister.",
-   "place": null
   },
   {
    "id": "martinranch:loma-seco-1-200-acre-hunting-lease",

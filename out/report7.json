@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-28T03:15:51.309Z",
- "finished": "2026-12-28T03:24:38.455Z",
+ "started": "2026-12-28T21:41:47.670Z",
+ "finished": "2026-12-28T21:51:03.831Z",
  "sources": [
   {
    "id": "forecon",
@@ -55,8 +55,8 @@
    "name": "Larson & McGowin",
    "ok": true,
    "http": 200,
-   "count": 1,
-   "expected": 1,
+   "count": 0,
+   "expected": 0,
    "problem": null,
    "skipped": [],
    "attempts": 1,
@@ -149,12 +149,12 @@
    "name": "Red Rock Wildlife",
    "ok": true,
    "http": 200,
-   "count": 2,
-   "expected": 2,
+   "count": 1,
+   "expected": 1,
    "problem": null,
    "skipped": [],
    "attempts": 1,
-   "seen": "8489 chars, 14 status buttons, 14 well-formed cards",
+   "seen": "8495 chars, 14 status buttons, 14 well-formed cards",
    "pages": 1,
    "photoCheck": "1 pictures read, 0 stamped",
    "pageTitle": "Hunting Leases - Red Rock Wildlife"

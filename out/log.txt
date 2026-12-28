@@ -145,8 +145,8 @@ platform readers exit=0
  [
   "larson",
   true,
-  1,
-  1,
+  0,
+  0,
   ""
  ],
  [
@@ -180,8 +180,8 @@ platform readers exit=0
  [
   "redrock",
   true,
-  2,
-  2,
+  1,
+  1,
   ""
  ],
  [
@@ -294,10 +294,11 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 125,
- "states": 19,
+ "count": 123,
+ "states": 18,
  "ok": true,
  "issues": [
+  "larson: now shows no open leases",
   "ending soon: owner:mckinley-island-ky (3 days left)"
  ]
 }
