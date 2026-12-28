@@ -298,7 +298,7 @@ other readers exit=0
  "states": 19,
  "ok": true,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (4 days left)"
+  "ending soon: owner:mckinley-island-ky (3 days left)"
  ]
 }
 + echo 'combine exit=0'
