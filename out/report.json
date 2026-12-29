@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-28T21:41:06.234Z",
- "finished": "2026-12-28T21:41:47.244Z",
+ "started": "2026-12-29T04:55:12.100Z",
+ "finished": "2026-12-29T04:55:46.350Z",
  "sources": [
   {
    "id": "premier",
@@ -98,13 +98,13 @@
    "id": "campbell",
    "name": "Campbell Global",
    "ok": true,
-   "stated": 5,
+   "stated": 4,
    "pages": 1,
    "note": "",
    "http": 200,
    "title": "Search Properties J.P. Morgan Natural Capital",
    "complete": true,
-   "count": 5,
+   "count": 4,
    "missing": 0
   }
  ]
