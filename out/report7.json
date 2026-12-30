@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-29T19:05:00.934Z",
- "finished": "2026-12-29T19:13:27.715Z",
+ "started": "2026-12-30T03:44:22.738Z",
+ "finished": "2026-12-30T03:51:21.710Z",
  "sources": [
   {
    "id": "forecon",
@@ -23,8 +23,8 @@
    "name": "Bull Creek Leasing",
    "ok": true,
    "http": 200,
-   "count": 8,
-   "expected": 8,
+   "count": 7,
+   "expected": 7,
    "problem": null,
    "skipped": [
     "2 Primitive Lots on Caddo Lake"
@@ -32,7 +32,7 @@
    "attempts": 1,
    "seen": null,
    "pages": 1,
-   "photoCheck": "11 pictures read, 0 stamped",
+   "photoCheck": "10 pictures read, 0 stamped",
    "pageTitle": "Bull Creek Leasing - AVAILABLE LEASES"
   },
   {
@@ -99,8 +99,8 @@
    "name": "Growing Assets",
    "ok": true,
    "http": 200,
-   "count": 2,
-   "expected": 2,
+   "count": 1,
+   "expected": 1,
    "problem": null,
    "skipped": [],
    "attempts": 1,
@@ -132,17 +132,17 @@
   {
    "id": "bluesky",
    "name": "Blue Sky Real Estate",
-   "ok": true,
+   "ok": false,
    "http": 200,
-   "count": 5,
-   "expected": 5,
-   "problem": null,
+   "count": 0,
+   "expected": null,
+   "problem": "read 0, page shows null; 51 chars, 0 listings, 0 listing links",
    "skipped": [],
-   "attempts": 1,
-   "seen": "18999 chars, 43 listings, 43 listing links",
+   "attempts": 2,
+   "seen": "51 chars, 0 listings, 0 listing links",
    "pages": 1,
-   "photoCheck": "120 pictures read, 0 stamped",
-   "pageTitle": "HUNTING PROPERTIES FOR LEASE IN PENNSYLVANIA WILDS – Blue Sky Real Estate"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "redrock",
@@ -162,17 +162,17 @@
   {
    "id": "martinranch",
    "name": "Martin Ranch Management",
-   "ok": true,
+   "ok": false,
    "http": 200,
-   "count": 1,
-   "expected": 1,
-   "problem": null,
+   "count": 0,
+   "expected": null,
+   "problem": "read 0, page shows null; section markers not found",
    "skipped": [],
-   "attempts": 1,
-   "seen": "2027 list, 1 detailed leases",
+   "attempts": 2,
+   "seen": "section markers not found",
    "pages": 1,
-   "photoCheck": "1 pictures read, 0 stamped",
-   "pageTitle": "Martin Ranch Hunting Leases"
+   "photoCheck": "0 pictures read, 0 stamped",
+   "pageTitle": "One moment, please..."
   },
   {
    "id": "reynolds",
@@ -306,7 +306,7 @@
    "attempts": 1,
    "seen": "23 parcels in the table",
    "pages": 1,
-   "photoCheck": "1 pictures read, 0 stamped",
+   "photoCheck": "0 pictures read, 0 stamped",
    "pageTitle": "Recreational and Hunting Leases in Southern New England Forests"
   },
   {

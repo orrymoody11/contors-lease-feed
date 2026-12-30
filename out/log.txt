@@ -131,8 +131,8 @@ platform readers exit=0
  [
   "bullcreek",
   true,
-  8,
-  8,
+  7,
+  7,
   ""
  ],
  [
@@ -159,8 +159,8 @@ platform readers exit=0
  [
   "growingassets",
   true,
-  2,
-  2,
+  1,
+  1,
   ""
  ],
  [
@@ -172,10 +172,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  true,
-  5,
-  5,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
  ],
  [
   "redrock",
@@ -186,10 +186,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  true,
-  1,
-  1,
-  ""
+  false,
+  0,
+  null,
+  "read 0, page shows null; section markers not found"
  ],
  [
   "reynolds",
@@ -294,11 +294,13 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 122,
+ "count": 120,
  "states": 18,
- "ok": true,
+ "ok": false,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (2 days left)"
+  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
+  "martinranch: read 0, page shows null; section markers not found",
+  "ending soon: owner:mckinley-island-ky (1 day left)"
  ]
 }
 + echo 'combine exit=0'
