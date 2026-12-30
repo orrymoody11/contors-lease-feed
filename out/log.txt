@@ -172,10 +172,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  false,
-  0,
-  null,
-  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
+  true,
+  5,
+  5,
+  ""
  ],
  [
   "redrock",
@@ -186,10 +186,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  false,
-  0,
-  null,
-  "read 0, page shows null; section markers not found"
+  true,
+  1,
+  1,
+  ""
  ],
  [
   "reynolds",
@@ -296,10 +296,8 @@ other readers exit=0
 {
  "count": 120,
  "states": 18,
- "ok": false,
+ "ok": true,
  "issues": [
-  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
-  "martinranch: read 0, page shows null; section markers not found",
   "ending soon: owner:mckinley-island-ky (1 day left)"
  ]
 }
