@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:52:06.696Z",
+ "updated": "2026-12-31T19:01:36.365Z",
  "leases": [
   {
    "source": "Premier Hunting Leases",
@@ -480,11 +480,11 @@
   },
   {
    "source": "Legacy Wildlife Services",
-   "unit": "AL-CHA-178",
-   "acres": "40",
-   "place": "Randolph County, AL",
-   "term": "6/1/2026 to 6/30/2027",
-   "price": "$500.00",
+   "unit": "AR-CHS-0043",
+   "acres": "400",
+   "place": "Independence County, AR",
+   "term": "7/1/2026 to 6/30/2027",
+   "price": "$20,000.00",
    "ownAccess": false
   },
   {
@@ -494,15 +494,6 @@
    "place": "Washington County, FL",
    "term": "11/1/2026 to 6/30/2027",
    "price": "$600.00",
-   "ownAccess": false
-  },
-  {
-   "source": "Legacy Wildlife Services",
-   "unit": "AR-CHS-0043",
-   "acres": "400",
-   "place": "Independence County, AR",
-   "term": "7/1/2026 to 6/30/2027",
-   "price": "$20,000.00",
    "ownAccess": false
   },
   {

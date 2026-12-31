@@ -1,7 +1,7 @@
 {
  "fatal": null,
- "started": "2026-12-31T03:51:35.892Z",
- "finished": "2026-12-31T03:52:06.696Z",
+ "started": "2026-12-31T19:01:01.274Z",
+ "finished": "2026-12-31T19:01:36.365Z",
  "sources": [
   {
    "id": "premier",
@@ -33,13 +33,13 @@
    "id": "legacy",
    "name": "Legacy Wildlife Services",
    "ok": true,
-   "stated": 3,
+   "stated": 2,
    "pages": 1,
    "note": "",
    "http": 200,
    "title": "Search Properties",
    "complete": true,
-   "count": 3,
+   "count": 2,
    "missing": 0
   },
   {
