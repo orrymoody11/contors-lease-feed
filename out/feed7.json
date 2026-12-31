@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T18:50:51.108Z",
+ "updated": "2026-12-31T04:01:01.337Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -856,6 +856,26 @@
    "acres": 1323,
    "price": 4299.75,
    "priceText": "$4,299.75",
+   "per": null,
+   "term": null,
+   "posted": null,
+   "auction": null,
+   "lat": null,
+   "lng": null,
+   "note": null,
+   "place": null
+  },
+  {
+   "id": "afm:56109",
+   "source": "American Forest Management",
+   "sourceId": "afm",
+   "url": "https://afmhuntportal.com/huntersportal",
+   "name": "Property 56109",
+   "state": "WA",
+   "county": "Whatcom",
+   "acres": 578,
+   "price": 1999.88,
+   "priceText": "$1,999.88",
    "per": null,
    "term": null,
    "posted": null,

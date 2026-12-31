@@ -166,8 +166,8 @@ platform readers exit=0
  [
   "afm",
   true,
-  29,
-  29,
+  30,
+  30,
   ""
  ],
  [
@@ -294,11 +294,11 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 120,
+ "count": 121,
  "states": 18,
  "ok": true,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (1 day left)"
+  "ending soon: owner:mckinley-island-ky (0 days left)"
  ]
 }
 + echo 'combine exit=0'
