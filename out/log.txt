@@ -144,23 +144,23 @@ platform readers exit=0
  ],
  [
   "larson",
-  true,
-  0,
-  0,
-  ""
+  false,
+  2,
+  2,
+  "read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1"
  ],
  [
   "nebraska",
   true,
-  0,
-  0,
+  13,
+  13,
   ""
  ],
  [
   "growingassets",
   true,
-  1,
-  1,
+  0,
+  0,
   ""
  ],
  [
@@ -294,11 +294,12 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 120,
+ "count": 132,
  "states": 18,
- "ok": true,
+ "ok": false,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (0 days left)"
+  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1",
+  "growingassets: now shows no open leases"
  ]
 }
 + echo 'combine exit=0'

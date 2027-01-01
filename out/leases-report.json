@@ -1,8 +1,9 @@
 {
- "updated": "2026-12-31T19:09:50.878Z",
- "ok": true,
+ "updated": "2027-01-01T04:11:24.751Z",
+ "ok": false,
  "issues": [
-  "ending soon: owner:mckinley-island-ky (0 days left)"
+  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1",
+  "growingassets: now shows no open leases"
  ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
@@ -10,8 +11,8 @@
   "afm:60646 (9.22 acres)",
   "bluesky:9-acre-warsaw-township-jefferson-county-pa (9 acres)"
  ],
- "droppedCopies": [
-  "afoa:9-2-2026-tishomingo-80 (same as Growing Assets)"
- ],
- "ownerEnded": []
+ "droppedCopies": [],
+ "ownerEnded": [
+  "owner:mckinley-island-ky (ended 2026-12-31)"
+ ]
 }
