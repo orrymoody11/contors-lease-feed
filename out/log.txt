@@ -15,6 +15,8 @@ state lands, reynolds and none-open tests passed
 tests exit=0
 + command -v tesseract
 + sudo apt-get update -qq
+W: Failed to fetch https://packages.microsoft.com/ubuntu/26.04/prod/dists/resolute/InRelease  429  Too Many Requests [IP: 13.107.246.41 443]
+W: Some index files failed to download. They have been ignored, or old ones used instead.
 + sudo apt-get install -y -qq tesseract-ocr
 
 Running kernel seems to be up-to-date.
@@ -54,7 +56,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 1s
+added 2 packages, and audited 3 packages in 905ms
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -131,8 +133,8 @@ platform readers exit=0
  [
   "bullcreek",
   true,
-  7,
-  7,
+  5,
+  5,
   ""
  ],
  [
@@ -294,12 +296,11 @@ platform readers exit=0
 other readers exit=0
 + node reader/combine.mjs
 {
- "count": 132,
+ "count": 130,
  "states": 18,
  "ok": false,
  "issues": [
-  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1",
-  "growingassets: now shows no open leases"
+  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1"
  ]
 }
 + echo 'combine exit=0'

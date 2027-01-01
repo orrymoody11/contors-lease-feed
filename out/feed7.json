@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T04:11:24.702Z",
+ "updated": "2027-01-01T19:11:12.473Z",
  "leases": [
   {
    "id": "forecon:nichols-run-tract",
@@ -227,44 +227,6 @@
    "auction": null,
    "lat": 32.15645,
    "lng": -92.92971,
-   "note": null
-  },
-  {
-   "id": "bullcreek:160-acres-near-rodessa-in-caddo-parish",
-   "source": "Bull Creek Leasing",
-   "sourceId": "bullcreek",
-   "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
-   "name": "160 acres near Rodessa in Caddo Parish",
-   "state": "LA",
-   "county": "Caddo",
-   "acres": 160,
-   "price": 4800,
-   "priceText": "$4800 per year",
-   "per": "year",
-   "term": "1 year from signing",
-   "posted": null,
-   "auction": null,
-   "lat": 32.99301,
-   "lng": -93.97251,
-   "note": null
-  },
-  {
-   "id": "bullcreek:88-5-acres-west-of-vivian",
-   "source": "Bull Creek Leasing",
-   "sourceId": "bullcreek",
-   "url": "https://sites.google.com/view/bullcreekleasing/available-leases",
-   "name": "88.5 acres West of Vivian",
-   "state": "LA",
-   "county": "Caddo",
-   "acres": 88.5,
-   "price": 2700,
-   "priceText": "$2700 per year",
-   "per": "year",
-   "term": "1 year from signing",
-   "posted": null,
-   "auction": null,
-   "lat": 32.89459,
-   "lng": -94.0421,
    "note": null
   },
   {

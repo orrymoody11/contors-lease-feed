@@ -1,9 +1,8 @@
 {
- "updated": "2027-01-01T04:11:24.751Z",
+ "updated": "2027-01-01T19:11:12.511Z",
  "ok": false,
  "issues": [
-  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1",
-  "growingassets: now shows no open leases"
+  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1"
  ],
  "leftOutSmall": [
   "greendiamond:MS-10339 (9 acres)",
