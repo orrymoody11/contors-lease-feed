@@ -54,7 +54,7 @@ pdftotext version 26.01.0
 + npm init -y
 + npm install playwright
 
-added 2 packages, and audited 3 packages in 915ms
+added 2 packages, and audited 3 packages in 880ms
 
 found 0 vulnerabilities
 + npx playwright install --with-deps chromium
@@ -172,10 +172,10 @@ platform readers exit=0
  ],
  [
   "bluesky",
-  false,
-  0,
-  null,
-  "read 0, page shows null; 51 chars, 0 listings, 0 listing links"
+  true,
+  5,
+  5,
+  ""
  ],
  [
   "redrock",
@@ -186,10 +186,10 @@ platform readers exit=0
  ],
  [
   "martinranch",
-  false,
-  0,
-  null,
-  "read 0, page shows null; section markers not found"
+  true,
+  1,
+  1,
+  ""
  ],
  [
   "reynolds",
@@ -298,9 +298,7 @@ other readers exit=0
  "states": 18,
  "ok": false,
  "issues": [
-  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1",
-  "bluesky: read 0, page shows null; 51 chars, 0 listings, 0 listing links",
-  "martinranch: read 0, page shows null; section markers not found"
+  "larson: read 2, page shows 2; 2 missing acres/state: larson:summit-forests-u-s-a-llc-approximately-40-acres-in-beauregard-parish-louisiana-lease-746sfusa1, larson:summit-forests-u-s-a-llc-approximately-80-acres-in-beauregard-parish-louisiana-lease-733sfusa1"
  ]
 }
 + echo 'combine exit=0'
